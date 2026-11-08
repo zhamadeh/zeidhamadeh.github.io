@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Elephants Almost Never Get Cancer - Zeid Hamadeh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #0a0a0a;
+            --text-secondary: #525252;
+            --text-tertiary: #a3a3a3;
+            --border: #e4e0d7;
+            --bg: #f7f5f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(247, 245, 240, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        article {
+            padding: 140px 0 100px;
+        }
+
+        .article-meta {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .article-content h2 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .article-content h3 {
+            font-size: 1.375rem;
+            font-weight: 500;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .article-content ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .article-content em {
+            font-style: italic;
+        }
+
+        .article-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .article-content a {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            article {
+                padding: 120px 0 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .article-subtitle {
+                font-size: 1.125rem;
+            }
+        }
+
+        /* Stack the logo above the five nav links on small screens */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 1.25rem;
+            }
+        }
+
+        /* Inline SVG figures */
+        :root {
+            --fig-ink: #0a0a0a;
+            --fig-ink-soft: #8a8a8a;
+            --fig-grid: #e4e0d7;
+            --fig-series-1: #2a78d6;
+            --fig-series-2: #eb6834;
+        }
+        :root[data-theme="dark"] {
+            --fig-ink: #ecebe7;
+            --fig-ink-soft: #8d8d89;
+            --fig-grid: #2b2a27;
+            --fig-series-1: #3987e5;
+            --fig-series-2: #d95926;
+        }
+        .figure { margin: 2.5rem 0; }
+        .figure svg { width: 100%; height: auto; display: block; }
+        .figure figcaption { font-size: 0.9rem; color: var(--text-tertiary); margin-top: 0.75rem; line-height: 1.55; }
+        .figure text { font-family: 'Inter', -apple-system, sans-serif; }
+        .figure .lbl { fill: var(--text-primary); font-size: 13px; }
+        .figure .lbl-s { fill: var(--text-secondary); font-size: 12px; }
+        .figure .lbl-t { fill: var(--text-tertiary); font-size: 11px; }
+        .figure .val { fill: var(--text-primary); font-size: 13px; font-weight: 500; }
+        .figure .grid { stroke: var(--fig-grid); stroke-width: 1; }
+        .figure .axis { stroke: var(--fig-ink-soft); stroke-width: 1; }
+        .figure .bar { fill: var(--fig-ink); }
+        .figure .bar-soft { fill: var(--fig-ink-soft); }
+        .figure .s1 { fill: var(--fig-series-1); }
+        .figure .s2 { fill: var(--fig-series-2); }
+    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/motion.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">Zeid Hamadeh</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#writing">Writing</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="mailto:zeid.hamadeh@ubc.ca">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <div class="article-meta">Evolution · Oncology</div>
+            <h1>Why Elephants Almost Never Get Cancer</h1>
+            <p class="article-subtitle">Peto's paradox, twenty copies of one gene, and the animals that solved the problem differently</p>
+
+            <div class="article-content">
+                <p>Joshua Schiffman is a paediatric oncologist in Salt Lake City, and a good part of his clinic is children with Li-Fraumeni syndrome. They are born with one broken copy of a gene called <em>TP53</em>, and the numbers that follow them are brutal. Half of the women with the syndrome have had cancer by 31. Half the men by 46. By 70, nearly everyone.<sup class="cite"><a href="#ref-9">9</a></sup> Schiffman spends his days watching what happens to a body when its main defence against runaway cells is running at half strength.</p>
+
+                <p>A few years ago he was at a conference and heard an evolutionary biologist, Carlo Maley, describe a puzzle. Elephants have far more cells than we do and live about as long, so by the ordinary arithmetic of cancer they should be riddled with tumours. They aren't. And elephants, Maley said, seem to have around 40 copies of the <em>TP53</em> gene, where humans have two. Schiffman, who had spent his career on patients with one, remembers thinking: what if we could get elephant blood and test it next to the blood from our patients.<sup class="cite"><a href="#ref-11">11</a></sup></p>
+
+                <p>Not long after, he took his family to the elephant show at Utah's Hogle Zoo. A keeper mentioned, as a piece of trivia for the crowd, that the elephants gave blood every week for routine health checks. Schiffman waited until the show ended and asked how he could get some. It took months of applications to the zoo's review committee. Then, each week, someone from his lab drove over, picked up a tube of elephant blood still warm from the animal, and brought it back to be irradiated.<sup class="cite"><a href="#ref-11">11</a></sup></p>
+
+                <h2>The arithmetic that doesn't work</h2>
+
+                <p>The puzzle Maley described has a name, Peto's paradox, after the Oxford epidemiologist Richard Peto. In the mid-1970s Peto was studying how cancer rates climb with age in mice and in people, and he noticed that the two species follow the same mathematical curve on completely different timescales, as if a mouse packed a human lifetime of cancer risk into three years.<sup class="cite"><a href="#ref-2">2</a></sup> In a 1977 essay he drew out the awkward implication. If every cell carries roughly the same chance of turning malignant each time it divides, then an animal with a thousand times more cells, living thirty times longer, should face a cancer risk tens of thousands of times higher. Humans should be far more cancer-prone than mice. Whales should barely survive childhood.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>They aren't. Within a species, size and lifespan do predict cancer: tall people and big dogs get more of it. Between species, the relationship mostly vanishes. The largest test of this came in 2022, when researchers pooled veterinary records on more than 110,000 zoo mammals across 191 species. Cancer mortality varied enormously, and carnivores suffered the most, but it was essentially unrelated to body mass or life expectancy.<sup class="cite"><a href="#ref-4">4</a></sup></p>
+
+                <p>I should be honest that the paradox is softer than its name suggests. A 2025 analysis of amphibians, birds, mammals and reptiles found that larger species do have somewhat higher cancer prevalence, just far less than the cell-count arithmetic predicts, and that lineages which grew large quickly tend to have lower cancer than expected, as though rapid growth forced them to evolve better controls.<sup class="cite"><a href="#ref-5">5</a></sup> Other statisticians have pointed out that the zoo datasets are small and noisy.<sup class="cite"><a href="#ref-18">18</a></sup> So the right way to say it is not that size doesn't matter, but that big, long-lived animals have clearly evolved something that lets them get away with it. A blue whale has around a thousand times as many cells as you do.<sup class="cite"><a href="#ref-3">3</a></sup> Something is protecting it.</p>
+
+                <h2>The elephant's answer</h2>
+
+                <p>The irradiated elephant blood told Schiffman's team what that something was, at least for elephants. The results came out in <em>JAMA</em> in October 2015, alongside an independent study from Vincent Lynch's lab in Chicago that reached the same conclusion from the genome alone.<sup class="cite"><a href="#ref-6">6</a></sup><sup class="cite"><a href="#ref-7">7</a></sup></p>
+
+                <p>First, the numbers confirmed the paradox. From necropsy records of 644 elephants, cancer accounted for about 5 percent of deaths. In humans the figure is somewhere between 11 and 25 percent, depending on the population.<sup class="cite"><a href="#ref-6">6</a></sup> An elephant has perhaps a hundred times as many cells as a person and lives into its sixties or seventies. It should be worse off than we are, and it is better.</p>
+
+                <p>Second, Maley's gene count was right. Humans carry one <em>TP53</em> gene, two copies in each cell. African elephants carry at least 20 genes, 40 copies. One is the original. The other 19 are retrogenes, copies that were pasted back into the genome from messenger RNA at some point in the elephant lineage and, unusually, kept working rather than decaying into junk.<sup class="cite"><a href="#ref-6">6</a></sup> Lynch's group showed that the copy number grew in step with body size as the elephant lineage got larger over millions of years, and that elephant cells have what they called a hyperactive <em>TP53</em> response.<sup class="cite"><a href="#ref-7">7</a></sup></p>
+
+                <p>The third finding is the one I think about most. <em>TP53</em> is often called the guardian of the genome, and when a cell's DNA is damaged the protein it makes has two options. It can pause the cell and try to repair the damage, or it can order the cell to kill itself. Schiffman's team exposed white blood cells to radiation and counted how many chose death. In cells from Li-Fraumeni patients, with one working copy, about 3 percent did. In healthy human cells, about 7 percent. In elephant cells, about 15 percent.<sup class="cite"><a href="#ref-6">6</a></sup> Elephant cells did not repair DNA faster than ours. They were simply far more willing to quit. As Schiffman put it when the paper came out: "If you kill the damaged cell, it's gone, and it can't turn into cancer."<sup class="cite"><a href="#ref-10">10</a></sup></p>
+
+                <figure class="figure">
+                    <svg viewBox="0 0 720 300" role="img" aria-label="Bar chart: percentage of white blood cells undergoing apoptosis after ionising radiation. Li-Fraumeni 2.7 percent, healthy human 7.2 percent, elephant 14.6 percent.">
+                        <line class="grid" x1="200" x2="700" y1="40" y2="40"/>
+                        <line class="grid" x1="200" x2="700" y1="106.7" y2="106.7"/>
+                        <line class="grid" x1="200" x2="700" y1="173.3" y2="173.3"/>
+                        <line class="axis" x1="200" x2="700" y1="240" y2="240"/>
+                        <text class="lbl-t" x="700" y="34" text-anchor="end">15%</text>
+                        <text class="lbl-t" x="700" y="100.7" text-anchor="end">10%</text>
+                        <text class="lbl-t" x="700" y="167.3" text-anchor="end">5%</text>
+                        <rect class="bar-soft" x="250" y="203.9" width="110" height="36.1" rx="4" ry="4"/>
+                        <rect class="bar-soft" x="250" y="232" width="110" height="8"/>
+                        <text class="val" x="305" y="194" text-anchor="middle">2.7%</text>
+                        <text class="lbl" x="305" y="264" text-anchor="middle">Li-Fraumeni</text>
+                        <text class="lbl-s" x="305" y="282" text-anchor="middle">1 working TP53 copy</text>
+                        <rect class="bar-soft" x="395" y="144.4" width="110" height="95.6" rx="4" ry="4"/>
+                        <rect class="bar-soft" x="395" y="232" width="110" height="8"/>
+                        <text class="val" x="450" y="134" text-anchor="middle">7.2%</text>
+                        <text class="lbl" x="450" y="264" text-anchor="middle">Healthy human</text>
+                        <text class="lbl-s" x="450" y="282" text-anchor="middle">2 copies</text>
+                        <rect class="bar" x="540" y="44.8" width="110" height="195.2" rx="4" ry="4"/>
+                        <rect class="bar" x="540" y="232" width="110" height="8"/>
+                        <text class="val" x="595" y="35" text-anchor="middle">14.6%</text>
+                        <text class="lbl" x="595" y="264" text-anchor="middle">Elephant</text>
+                        <text class="lbl-s" x="595" y="282" text-anchor="middle">40 copies</text>
+                        <text class="lbl-s" x="20" y="130">White blood cells</text>
+                        <text class="lbl-s" x="20" y="148">that self-destructed</text>
+                        <text class="lbl-s" x="20" y="166">after radiation</text>
+                    </svg>
+                    <figcaption>Share of white blood cells undergoing programmed cell death after ionising radiation, in people with Li-Fraumeni syndrome, healthy people, and African and Asian elephants. Elephant cells did not repair damage faster; they were more willing to quit. Data from Abegglen et al., 2015.<sup class="cite"><a href="#ref-6">6</a></sup></figcaption>
+                </figure>
+
+                <p>In 2018, Lynch's lab added a twist. Elephants carry a gene called <em>LIF6</em> that in most mammals is a dead pseudogene, a fossil. In elephants it has been brought back to life. When <em>TP53</em> detects DNA damage, it switches <em>LIF6</em> on, and the protein travels to the mitochondria and punches holes in them, which triggers the cell's self-destruct sequence. The DNA switch that lets <em>TP53</em> control it evolved at about the time the ancestors of elephants became large.<sup class="cite"><a href="#ref-8">8</a></sup> A zombie gene, resurrected to serve as an executioner.</p>
+
+                <h2>Other animals, other answers</h2>
+
+                <p>If the elephant were the only case, it would be a curiosity. What makes this a field is that evolution solved the same problem several different ways, and almost none of them look like the elephant's.</p>
+
+                <p>The naked mole rat weighs about as much as a mouse and lives more than 30 years, eight times longer. In decades of observing large colonies, researchers have struggled to find a single case of cancer. In 2013, Vera Gorbunova and Andrei Seluanov's lab at Rochester found that mole rat cells secrete a form of hyaluronan, the gel-like sugar that fills the space between cells, that is more than five times heavier than the human or mouse version. It makes their tissues so viscous that cells can't crowd into the dense masses a tumour needs. Strip the heavy hyaluronan out and mole rat cells become as easy to transform as a mouse's, and readily grow tumours.<sup class="cite"><a href="#ref-12">12</a></sup> The same lab found that a different burrowing rodent, the blind mole rat, does something stranger. Let its cells divide past a certain point and they release interferon and die all at once, the whole dish collapsing within three days.<sup class="cite"><a href="#ref-13">13</a></sup></p>
+
+                <p>Then there is the bowhead whale, which can live more than 200 years and weigh over 80 tonnes. The surprising result, published in <em>Nature</em> in late 2025, is that bowhead cells are not harder to turn cancerous than ours. They actually need fewer genetic hits. What they have instead is better repair. Bowhead cells fix double-strand breaks in DNA more efficiently and more accurately than cells from any other mammal tested, and accumulate fewer mutations. The team traced much of this to a protein called CIRBP, which is present at very high levels in whale tissues and which, when added to human cells, improves their repair as well.<sup class="cite"><a href="#ref-14">14</a></sup> The elephant kills damaged cells. The whale mends them. Both work.</p>
+
+                <h2>Why we can't just copy it</h2>
+
+                <p>The obvious question is whether any of this could be given to people. Schiffman thinks so. He co-founded a company, Peel Therapeutics, that packages elephant p53 protein into nanoparticles, and has reported that the particles kill several kinds of human and dog cancer cells in a dish.<sup class="cite"><a href="#ref-16">16</a></sup> As far as I can tell from public reports, the elephant protein has not yet been tested in a human trial. That is not a criticism. Protein drugs that have to get inside cells are hard, and the company's first clinical programme is a more conventional chemotherapy.</p>
+
+                <p>There is also a reason for caution that comes from the biology itself. In 2002, researchers made mice whose p53 was hyperactive, closer to the elephant setting. The mice were strikingly resistant to tumours. They also aged early, with osteoporosis, shrunken organs and shortened lives.<sup class="cite"><a href="#ref-15">15</a></sup> A cell that quits at the first sign of trouble is a cell you have to replace, and a body that does this too often runs out of replacements. Elephants may get away with it because they have so many cells to spare, or because they have other adaptations we haven't found. A human given elephant-strength <em>TP53</em> might buy cancer resistance and pay for it in years.</p>
+
+                <p>And the paradox itself is not resolved by one gene. A 2025 survey of gene copy numbers across 94 mammals found no general pattern in which long-lived species stock up on extra tumour suppressors. The elephant did it, but most large animals found another route.<sup class="cite"><a href="#ref-17">17</a></sup> Mathematical modelling suggests how little it would take: cutting the mutation rate or the rate of stem-cell division by two- or threefold would be enough to bring a whale's cancer risk down to a human's.<sup class="cite"><a href="#ref-3">3</a></sup> Evolution had many small knobs to turn, and different lineages turned different ones.</p>
+
+                <h2>The question, fifty years on</h2>
+
+                <p>I keep coming back to the gap between Peto's essay and the elephant paper. He posed the question in 1977. The first real answer took thirty-eight years and a zookeeper's offhand remark. In the decade since, the answers have multiplied, and they point in a direction that is easy to miss when you're inside a hospital. We tend to think of cancer as a disease to be cured, one treatment at a time. The animals suggest it is better thought of as a cost of being large and long-lived, a cost that every lineage has to pay somehow, and that each has found its own way to pay. The mole rat pays with sticky tissue. The whale pays with meticulous repair. The elephant pays by throwing damaged cells away before they can do harm.</p>
+
+                <p>We pay more than any of them, and the Li-Fraumeni children in Schiffman's clinic pay most of all. Whether an elephant's spare copies can ever be lent to them is an open question. But the fact that an animal exists which has already solved the problem we are trying to solve seems, to me, like the most hopeful fact in oncology.</p>
+            </div>
+
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">Peto R. Epidemiology, multistage models, and short-term mutagenicity tests. In: Hiatt HH, Watson JD, Winsten JA, eds. <em>Origins of Human Cancer</em>. Cold Spring Harbor Laboratory; 1977:1403–1428. Reprinted in <em>International Journal of Epidemiology</em>. 2016;45(3):621–637. <a href="https://doi.org/10.1093/ije/dyv199" target="_blank">doi:10.1093/ije/dyv199</a></li>
+                    <li id="ref-2">Peto R, Roe FJ, Lee PN, Levy L, Clack J. Cancer and ageing in mice and men. <em>British Journal of Cancer</em>. 1975;32(4):411–426. <a href="https://doi.org/10.1038/bjc.1975.242" target="_blank">doi:10.1038/bjc.1975.242</a></li>
+                    <li id="ref-3">Caulin AF, Graham TA, Wang LS, Maley CC. Solutions to Peto's paradox revealed by mathematical modelling and cross-species cancer gene analysis. <em>Philosophical Transactions of the Royal Society B</em>. 2015;370(1673):20140222. <a href="https://doi.org/10.1098/rstb.2014.0222" target="_blank">doi:10.1098/rstb.2014.0222</a></li>
+                    <li id="ref-4">Vincze O, Colchero F, Lemaître JF, et al. Cancer risk across mammals. <em>Nature</em>. 2022;601(7892):263–267. <a href="https://doi.org/10.1038/s41586-021-04224-5" target="_blank">doi:10.1038/s41586-021-04224-5</a></li>
+                    <li id="ref-5">Butler G, Baker J, Amend SR, Pienta KJ, Venditti C. No evidence for Peto's paradox in terrestrial vertebrates. <em>PNAS</em>. 2025;122(9):e2422861122. <a href="https://doi.org/10.1073/pnas.2422861122" target="_blank">doi:10.1073/pnas.2422861122</a></li>
+                    <li id="ref-6">Abegglen LM, Caulin AF, Chan A, et al. Potential mechanisms for cancer resistance in elephants and comparative cellular response to DNA damage in humans. <em>JAMA</em>. 2015;314(17):1850–1860. <a href="https://doi.org/10.1001/jama.2015.13134" target="_blank">doi:10.1001/jama.2015.13134</a></li>
+                    <li id="ref-7">Sulak M, Fong L, Mika K, et al. <em>TP53</em> copy number expansion is associated with the evolution of increased body size and an enhanced DNA damage response in elephants. <em>eLife</em>. 2016;5:e11994. <a href="https://doi.org/10.7554/eLife.11994" target="_blank">doi:10.7554/eLife.11994</a></li>
+                    <li id="ref-8">Vazquez JM, Sulak M, Chigurupati S, Lynch VJ. A zombie <em>LIF</em> gene in elephants is upregulated by TP53 to induce apoptosis in response to DNA damage. <em>Cell Reports</em>. 2018;24(7):1765–1776. <a href="https://doi.org/10.1016/j.celrep.2018.07.042" target="_blank">doi:10.1016/j.celrep.2018.07.042</a></li>
+                    <li id="ref-9">Mai PL, Best AF, Peters JA, et al. Risks of first and subsequent cancers among <em>TP53</em> mutation carriers in the National Cancer Institute Li-Fraumeni syndrome cohort. <em>Cancer</em>. 2016;122(23):3673–3681. <a href="https://doi.org/10.1002/cncr.30248" target="_blank">doi:10.1002/cncr.30248</a></li>
+                    <li id="ref-10">University of Utah Health. Why elephants rarely get cancer. Press release, 8 October 2015. <a href="https://healthcare.utah.edu/press-releases/2015/10/why-elephants-rarely-get-cancer" target="_blank">healthcare.utah.edu</a></li>
+                    <li id="ref-11">Partners to prevent cancer. <em>Continuum</em>, University of Utah. 9 June 2016. <a href="https://continuum.utah.edu/?p=10777" target="_blank">continuum.utah.edu</a></li>
+                    <li id="ref-12">Tian X, Azpurua J, Hine C, et al. High-molecular-mass hyaluronan mediates the cancer resistance of the naked mole rat. <em>Nature</em>. 2013;499(7458):346–349. <a href="https://doi.org/10.1038/nature12234" target="_blank">doi:10.1038/nature12234</a></li>
+                    <li id="ref-13">Gorbunova V, Hine C, Tian X, et al. Cancer resistance in the blind mole rat is mediated by concerted necrotic cell death mechanism. <em>PNAS</em>. 2012;109(47):19392–19396. <a href="https://doi.org/10.1073/pnas.1217211109" target="_blank">doi:10.1073/pnas.1217211109</a></li>
+                    <li id="ref-14">Firsanov D, Zacher M, Tian X, et al. Evidence for improved DNA repair in the long-lived bowhead whale. <em>Nature</em>. 2025;648(8094):717–725. <a href="https://doi.org/10.1038/s41586-025-09694-5" target="_blank">doi:10.1038/s41586-025-09694-5</a></li>
+                    <li id="ref-15">Tyner SD, Venkatachalam S, Choi J, et al. p53 mutant mice that display early ageing-associated phenotypes. <em>Nature</em>. 2002;415(6867):45–53. <a href="https://doi.org/10.1038/415045a" target="_blank">doi:10.1038/415045a</a></li>
+                    <li id="ref-16">Peel Therapeutics wants to cure cancer. <em>Utah Business</em>. 3 March 2022. <a href="https://www.utahbusiness.com/peel-therapeutics-wants-to-cure-cancer/" target="_blank">utahbusiness.com</a></li>
+                    <li id="ref-17">Matthews S, Nikoonejad Fard V, Tollis M, Seoighe C. Variable gene copy number in cancer-related pathways is associated with cancer prevalence across mammals. <em>Molecular Biology and Evolution</em>. 2025;42(3):msaf056. <a href="https://doi.org/10.1093/molbev/msaf056" target="_blank">doi:10.1093/molbev/msaf056</a></li>
+                    <li id="ref-18">Dujon AM, Biro PA, Ujvari B, Thomas F. Towards a more robust comparative oncology: a Bayesian reanalysis of Peto's paradox. <em>Royal Society Open Science</em>. 2025;12(7):250840. <a href="https://doi.org/10.1098/rsos.250840" target="_blank">doi:10.1098/rsos.250840</a></li>
+                </ol>
+            </section>
+
+            <a href="../index.html#writing" class="back-link">← Back to Writing</a>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Zeid Hamadeh</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Two Percent That Isn't Yours - Zeid Hamadeh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #0a0a0a;
+            --text-secondary: #525252;
+            --text-tertiary: #a3a3a3;
+            --border: #e4e0d7;
+            --bg: #f7f5f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(247, 245, 240, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        article {
+            padding: 140px 0 100px;
+        }
+
+        .article-meta {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .article-content h2 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .article-content h3 {
+            font-size: 1.375rem;
+            font-weight: 500;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .article-content ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .article-content em {
+            font-style: italic;
+        }
+
+        .article-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .article-content a {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            article {
+                padding: 120px 0 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .article-subtitle {
+                font-size: 1.125rem;
+            }
+        }
+
+        /* Stack the logo above the five nav links on small screens */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 1.25rem;
+            }
+        }
+
+        /* Inline SVG figures */
+        :root {
+            --fig-ink: #0a0a0a;
+            --fig-ink-soft: #8a8a8a;
+            --fig-grid: #e4e0d7;
+            --fig-series-1: #2a78d6;
+            --fig-series-2: #eb6834;
+        }
+        :root[data-theme="dark"] {
+            --fig-ink: #ecebe7;
+            --fig-ink-soft: #8d8d89;
+            --fig-grid: #2b2a27;
+            --fig-series-1: #3987e5;
+            --fig-series-2: #d95926;
+        }
+        .figure { margin: 2.5rem 0; }
+        .figure svg { width: 100%; height: auto; display: block; }
+        .figure figcaption { font-size: 0.9rem; color: var(--text-tertiary); margin-top: 0.75rem; line-height: 1.55; }
+        .figure text { font-family: 'Inter', -apple-system, sans-serif; }
+        .figure .lbl { fill: var(--text-primary); font-size: 13px; }
+        .figure .lbl-s { fill: var(--text-secondary); font-size: 12px; }
+        .figure .lbl-t { fill: var(--text-tertiary); font-size: 11px; }
+        .figure .val { fill: var(--text-primary); font-size: 13px; font-weight: 500; }
+        .figure .grid { stroke: var(--fig-grid); stroke-width: 1; }
+        .figure .axis { stroke: var(--fig-ink-soft); stroke-width: 1; }
+        .figure .bar { fill: var(--fig-ink); }
+        .figure .bar-soft { fill: var(--fig-ink-soft); }
+        .figure .s1 { fill: var(--fig-series-1); }
+        .figure .s2 { fill: var(--fig-series-2); }
+    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/motion.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">Zeid Hamadeh</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#writing">Writing</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="mailto:zeid.hamadeh@ubc.ca">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <div class="article-meta">Human Evolution · Genomics</div>
+            <h1>The Two Percent That Isn't Yours</h1>
+            <p class="article-subtitle">What Neanderthals and Denisovans left in our genomes, and why it still decides who gets sick</p>
+
+            <div class="article-content">
+                <p>In 1980, a monk praying in a limestone cave on the north-eastern edge of the Tibetan Plateau found half a human jawbone. The cave, Baishiya Karst, sits at 3,280 metres above sea level near the town of Xiahe, and the bone passed through a local monastery before it reached scientists at Lanzhou University. It had no DNA left in it. In 2019, a team extracted ancient proteins from the dentine of its two remaining molars and compared them to the known hominins. The jaw belonged to a Denisovan, and the carbonate crust that had grown over it put its age at 160,000 years or more.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>I find that date hard to hold in my head. Modern humans did not settle the plateau until tens of thousands of years later. Long before us, a different kind of human was already living in thin air at the roof of the world.</p>
+
+                <p>That detail matters because of what Tibetans carry today. At 4,000 metres, the air holds about 60 percent of the oxygen it does at sea level. Lowlanders who move there respond the way physiology textbooks say they should: their bodies make more red blood cells, haemoglobin rises, and the blood thickens. Over years that can tip into chronic mountain sickness, with headaches, clotting, and heart strain. Tibetans mostly don't do this. Their haemoglobin stays close to normal, and in 2010 two independent studies traced the reason to a gene called <em>EPAS1</em>, which encodes a master switch in the body's response to low oxygen. Tibetans carrying the high-altitude version had measurably lower haemoglobin than their neighbours without it.<sup class="cite"><a href="#ref-2">2</a></sup></p>
+
+                <p>Four years later, Emilia Huerta-Sánchez and Rasmus Nielsen's group looked more closely at the stretch of DNA around <em>EPAS1</em>. The Tibetan version was so different from every other human version that it could not have arisen by ordinary mutation in the time available. It matched the Denisovan genome. The haplotype was present on 69 of the 80 Tibetan chromosomes they sequenced, turned up in two individuals among thousands of Han Chinese, and appeared nowhere else in the world. The only reasonable explanation was that Denisovans had passed it to the ancestors of Tibetans.<sup class="cite"><a href="#ref-3">3</a></sup> A 2021 follow-up estimated that the segment entered the population around 48,700 years ago and sat quietly for tens of thousands of years before selection started favouring it, around 9,000 years ago, roughly when people began living on the plateau year-round.<sup class="cite"><a href="#ref-4">4</a></sup></p>
+
+                <p>So the people who breathe most easily at altitude do it with a gene from a species that was breathing that same air 160,000 years ago. That is the clearest case we have, but it is not the only one. Almost everyone outside Africa carries a slice of DNA from humans who are no longer here, and some of it is still doing things.</p>
+
+                <h2>A finger bone in Siberia</h2>
+
+                <p>Denisovans were discovered backwards. There was no skull, no skeleton, no stone tools that could be tied to them. In 2008, Russian archaeologists excavating Denisova Cave in the Altai Mountains found a fragment of a finger bone, the last segment of a little finger, and sent it to Svante Pääbo's lab at the Max Planck Institute for Evolutionary Anthropology in Leipzig, which had spent a decade learning to pull DNA out of Neanderthal bones. Everyone assumed it was a Neanderthal or an early modern human.</p>
+
+                <p>It was neither. The mitochondrial DNA, published in March 2010, belonged to a lineage that had split from both of us roughly a million years ago.<sup class="cite"><a href="#ref-5">5</a></sup> By December the lab had a draft of the whole genome. It showed the bone's owner belonged to a sister group of Neanderthals, and it showed something nobody had predicted: present-day people in Melanesia carry 4 to 6 percent of their DNA from this group. The authors named them Denisovans, after the cave.<sup class="cite"><a href="#ref-6">6</a></sup> Two years later, a new method for building sequencing libraries squeezed a 30-fold-coverage genome out of the same few milligrams of bone, as good as a genome from a living person, and revealed that the finger had belonged to a girl.<sup class="cite"><a href="#ref-7">7</a></sup></p>
+
+                <p>For years, that finger bone, a few teeth and the Xiahe jaw were all the physical evidence of Denisovans that existed. An entire human population known mainly as a pattern in other people's DNA. Pääbo received the Nobel Prize in 2022 for this body of work.<sup class="cite"><a href="#ref-8">8</a></sup> Only in 2025 did Denisovans get a face. A nearly complete skull from Harbin in north-eastern China, at least 146,000 years old and previously given its own species name, yielded 95 ancient proteins, three of which carried Denisovan-specific changes. The skull clustered with the Denisova Cave girl.<sup class="cite"><a href="#ref-9">9</a></sup> We now know what they looked like: a broad face, a heavy brow, a brain as large as ours.</p>
+
+                <p>The genetic trail is also messier than one cave suggests. Papuans carry DNA from two deeply separated Denisovan lineages that had been apart for more than 350,000 years, and East Asians carry a third. People mixed with Denisovans in several places, at several times, probably over tens of thousands of years.<sup class="cite"><a href="#ref-10">10</a></sup></p>
+
+                <h2>How much, and when</h2>
+
+                <p>Neanderthals were never so mysterious. We have had their bones since 1856. What we didn't have until 2010 was their genome, and when Pääbo's team published a draft that year, assembled from three bones found in a Croatian cave, the headline finding was that Neanderthals shared more variants with living Europeans and Asians than with living Africans. The simplest explanation was interbreeding, after modern humans left Africa and before they spread across Eurasia. The estimate was that 1 to 4 percent of the genome of every non-African came from Neanderthals.<sup class="cite"><a href="#ref-11">11</a></sup> A better Neanderthal genome in 2017, from a woman who lived in Vindija Cave about 50,000 years ago, sharpened that and let researchers recover 10 to 20 percent more Neanderthal DNA in modern people than before.<sup class="cite"><a href="#ref-12">12</a></sup> The usual figure now is about 2 percent.</p>
+
+                <p>Two percent sounds small until you notice that it is a different 2 percent in each of us. My Neanderthal fragments are not yours. Pooled across living people, a large share of the Neanderthal genome is still in circulation, just scattered.</p>
+
+                <p>The timing has also come into focus. A 2024 study that catalogued Neanderthal segments in more than 300 ancient and modern genomes spanning the last 50,000 years found that almost all of the mixing happened in a single extended period between about 50,500 and 43,500 years ago.<sup class="cite"><a href="#ref-13">13</a></sup> That is the window in which modern humans were pushing into Europe and Asia. It wasn't an occasional encounter. For several thousand years, these were neighbours.</p>
+
+                <h2>What it does</h2>
+
+                <p>For a while the fashionable view was that archaic DNA was mostly inert, a fossil inside us. It isn't. Some of the clearest signals are in immunity, which makes sense. Neanderthals had lived in Eurasia for hundreds of thousands of years and had adapted to its pathogens. The modern humans arriving from Africa hadn't. Borrowing a tuned immune gene was faster than evolving one.</p>
+
+                <p>A cluster of three Toll-like receptor genes, which sit on the surface of immune cells and recognise bacteria and fungi, carries three distinct archaic versions in people today. Two match Neanderthals and one matches Denisovans. Their frequency is far too high to be chance, and they are associated with increased resistance to infection and, as the bill for that, increased allergic disease.<sup class="cite"><a href="#ref-14">14</a></sup> Survive the pathogen, pay with hay fever.</p>
+
+                <p>Beyond immunity, the picture is real but modest. A 2016 study matched Neanderthal variants against electronic health records from about 28,000 adults and found associations with depression, with skin lesions caused by sun exposure, and with blood clotting.<sup class="cite"><a href="#ref-15">15</a></sup> A UK Biobank analysis of 112,000 people the following year found Neanderthal DNA influencing skin tone, hair colour, height, sleeping patterns, mood and smoking. The skin result is the one I like most, because it cuts against the cartoon version. Neanderthal variants contribute to both lighter and darker skin, which suggests Neanderthals themselves varied, the way we do.<sup class="cite"><a href="#ref-16">16</a></sup> Regions with high Neanderthal ancestry are enriched for keratin genes, which build skin and hair.<sup class="cite"><a href="#ref-17">17</a></sup> None of these effects is large. Nobody is a morning person because of their Neanderthal ancestry alone. And a more careful 2022 analysis found no excess of Neanderthal variants in psychiatric or neurological disease, only in behavioural traits like pain sensitivity, sleep timing and smoking.<sup class="cite"><a href="#ref-22">22</a></sup> The headlines about Neanderthal genes causing depression ran well ahead of the data.</p>
+
+                <h2>The pandemic</h2>
+
+                <p>The example that made this real to most people came in 2020. The first genome-wide studies of severe COVID-19 found that the strongest risk signal sat in a cluster of genes on chromosome 3. Hugo Zeberg and Pääbo looked at the region and recognised its shape. The risk variants travelled together on a long segment of about 50,000 letters, the signature of DNA that entered our species recently from an outside source, and the alleles matched the Vindija Neanderthal genome almost perfectly.<sup class="cite"><a href="#ref-18">18</a></sup></p>
+
+                <p>The distribution was striking. About half of South Asians carry the segment, and roughly 16 percent of Europeans. In Bangladesh, 63 percent of people carry at least one copy and 13 percent carry two. It is nearly absent in East Asia and in Africa. Each copy roughly doubles the risk of needing intensive care after infection.<sup class="cite"><a href="#ref-18">18</a></sup><sup class="cite"><a href="#ref-19">19</a></sup> During the first year of the pandemic, people of Bangladeshi origin in the UK were dying of COVID-19 at about twice the rate of the general population, and while poverty, housing and occupation surely did most of that work, some part of it was a piece of DNA from a woman who lived in Croatia 50,000 years ago.</p>
+
+                <figure class="figure">
+                    <svg viewBox="0 0 720 330" role="img" aria-label="Paired horizontal bars showing the share of people carrying the chromosome 3 risk haplotype and the chromosome 12 protective haplotype in Bangladesh, South Asia, Europe, East Asia and sub-Saharan Africa.">
+                        <rect class="s2" x="200" y="8" width="12" height="12" rx="2"/>
+                        <text class="lbl-s" x="218" y="19">Chromosome 3 risk haplotype (each copy roughly doubles risk of intensive care)</text>
+                        <rect class="s1" x="200" y="30" width="12" height="12" rx="2"/>
+                        <text class="lbl-s" x="218" y="41">Chromosome 12 protective haplotype (about 22% lower risk per copy)</text>
+                        <line class="axis" x1="200" x2="200" y1="60" y2="300"/>
+                        <line class="grid" x1="337" x2="337" y1="60" y2="300"/>
+                        <line class="grid" x1="474" x2="474" y1="60" y2="300"/>
+                        <line class="grid" x1="611" x2="611" y1="60" y2="300"/>
+                        <text class="lbl-t" x="200" y="316" text-anchor="middle">0%</text>
+                        <text class="lbl-t" x="337" y="316" text-anchor="middle">20%</text>
+                        <text class="lbl-t" x="474" y="316" text-anchor="middle">40%</text>
+                        <text class="lbl-t" x="611" y="316" text-anchor="middle">60%</text>
+                        <text class="lbl" x="185" y="86" text-anchor="end">Bangladesh</text>
+                        <rect class="s2" x="200" y="68" width="432" height="14" rx="4"/>
+                        <text class="val" x="638" y="79">63%</text>
+                        <rect class="s1" x="200" y="84" width="192" height="14" rx="4"/>
+                        <text class="lbl" x="185" y="134" text-anchor="end">South Asia</text>
+                        <rect class="s2" x="200" y="116" width="343" height="14" rx="4"/>
+                        <text class="val" x="549" y="127">~50%</text>
+                        <rect class="s1" x="200" y="132" width="192" height="14" rx="4"/>
+                        <text class="lbl" x="185" y="182" text-anchor="end">Europe</text>
+                        <rect class="s2" x="200" y="164" width="110" height="14" rx="4"/>
+                        <text class="val" x="316" y="175">16%</text>
+                        <rect class="s1" x="200" y="180" width="192" height="14" rx="4"/>
+                        <text class="val" x="398" y="191">25–30%</text>
+                        <text class="lbl" x="185" y="230" text-anchor="end">East Asia</text>
+                        <rect class="s2" x="200" y="212" width="6" height="14" rx="3"/>
+                        <text class="val" x="212" y="223">almost absent</text>
+                        <rect class="s1" x="200" y="228" width="192" height="14" rx="4"/>
+                        <text class="lbl" x="185" y="278" text-anchor="end">Sub-Saharan Africa</text>
+                        <rect class="s2" x="200" y="260" width="6" height="14" rx="3"/>
+                        <text class="val" x="212" y="271">almost absent</text>
+                        <rect class="s1" x="200" y="276" width="6" height="14" rx="3"/>
+                        <text class="val" x="212" y="287">almost absent</text>
+                    </svg>
+                    <figcaption>Share of people carrying at least one copy of each Neanderthal haplotype. The chromosome 3 segment raises the risk of severe COVID-19 and is concentrated in South Asia; the chromosome 12 segment, spanning the <em>OAS</em> genes, lowers it and is spread across Eurasia. Neither is common in Africa. Carrier frequencies from Zeberg and Pääbo, 2020 and 2021; the protective haplotype's Eurasian frequencies are approximate.<sup class="cite"><a href="#ref-18">18</a></sup><sup class="cite"><a href="#ref-19">19</a></sup></figcaption>
+                </figure>
+
+                <p>Then the same two authors found the opposite. A region on chromosome 12, containing the <em>OAS</em> genes that help cells destroy viral RNA, carries a second Neanderthal haplotype. This one cuts the risk of needing intensive care by about 22 percent per copy. It is found at 25 to 30 percent frequency across most of Eurasia, and ancient genomes show its frequency rising between 20,000 and 10,000 years ago and again in the last thousand years, as if earlier epidemics had already been selecting for it.<sup class="cite"><a href="#ref-19">19</a></sup> The same vanished neighbours gave us one variant that made the pandemic worse and another that made it better. There is no moral to that. It is just what inheritance looks like.</p>
+
+                <h2>The deserts</h2>
+
+                <p>The parts of the genome where archaic DNA is missing are as telling as the parts where it survives. When Sriram Sankararaman and David Reich mapped Neanderthal ancestry across 1,004 genomes in 2014, they found long stretches with almost none of it. These deserts are rich in genes, which means selection has been actively scrubbing Neanderthal versions out. Two patterns stood out. Genes that are expressed mostly in the testes are especially depleted. And the X chromosome carries about five times less Neanderthal ancestry than the rest of the genome.<sup class="cite"><a href="#ref-17">17</a></sup> In other animals, that is the classic fingerprint of hybrids with reduced male fertility. The same pattern holds for Denisovan DNA.<sup class="cite"><a href="#ref-20">20</a></sup> The sons of these unions, some of them, may have struggled to have children of their own.</p>
+
+                <p>There is a quieter reason the Neanderthal share has shrunk. Neanderthal populations were small, far smaller than ours, and small populations accumulate mildly harmful mutations that selection is too weak to remove. Those mutations were harmless enough among Neanderthals. In the much larger human population they met, selection could finally see them, and it has been slowly weeding them out ever since.<sup class="cite"><a href="#ref-21">21</a></sup> Most of that pruning happened fast, within a few thousand years of the mixing.<sup class="cite"><a href="#ref-13">13</a></sup> What remains today is, in a sense, the part that passed the test.</p>
+
+                <h2>A mixture, all the way down</h2>
+
+                <p>It is tempting to tell this as a story about us and them, in which modern humans picked up a few useful spare parts from species that then went extinct. I don't think that framing survives contact with the data. Neanderthals and Denisovans didn't entirely go anywhere. Their lineages ended as separate populations, but their DNA is sitting in intensive care units and on the Tibetan Plateau right now, affecting who breathes easily and who ends up on a ventilator. The woman from Vindija Cave has, by any reasonable count, hundreds of millions of living descendants.</p>
+
+                <p>The deeper lesson is that there never was a single, pure modern human lineage to be contaminated. Modern humans mixed with Neanderthals for thousands of years, with at least three Denisovan groups across Asia, and almost certainly with other populations in Africa whose genomes we haven't yet read. Being human has always meant being a mixture. The two percent that isn't yours turns out to be a reasonable description of all of us.</p>
+            </div>
+
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">Chen F, Welker F, Shen CC, et al. A late Middle Pleistocene Denisovan mandible from the Tibetan Plateau. <em>Nature</em>. 2019;569(7756):409–412. <a href="https://doi.org/10.1038/s41586-019-1139-x" target="_blank">doi:10.1038/s41586-019-1139-x</a></li>
+                    <li id="ref-2">Beall CM, Cavalleri GL, Deng L, et al. Natural selection on EPAS1 (HIF2α) associated with low hemoglobin concentration in Tibetan highlanders. <em>PNAS</em>. 2010;107(25):11459–11464. <a href="https://doi.org/10.1073/pnas.1002443107" target="_blank">doi:10.1073/pnas.1002443107</a></li>
+                    <li id="ref-3">Huerta-Sánchez E, Jin X, Asan, et al. Altitude adaptation in Tibetans caused by introgression of Denisovan-like DNA. <em>Nature</em>. 2014;512(7513):194–197. <a href="https://doi.org/10.1038/nature13408" target="_blank">doi:10.1038/nature13408</a></li>
+                    <li id="ref-4">Zhang X, Witt KE, Bañuelos MM, et al. The history and evolution of the Denisovan-<em>EPAS1</em> haplotype in Tibetans. <em>PNAS</em>. 2021;118(22):e2020803118. <a href="https://doi.org/10.1073/pnas.2020803118" target="_blank">doi:10.1073/pnas.2020803118</a></li>
+                    <li id="ref-5">Krause J, Fu Q, Good JM, et al. The complete mitochondrial DNA genome of an unknown hominin from southern Siberia. <em>Nature</em>. 2010;464(7290):894–897. <a href="https://doi.org/10.1038/nature08976" target="_blank">doi:10.1038/nature08976</a></li>
+                    <li id="ref-6">Reich D, Green RE, Kircher M, et al. Genetic history of an archaic hominin group from Denisova Cave in Siberia. <em>Nature</em>. 2010;468(7327):1053–1060. <a href="https://doi.org/10.1038/nature09710" target="_blank">doi:10.1038/nature09710</a></li>
+                    <li id="ref-7">Meyer M, Kircher M, Gansauge MT, et al. A high-coverage genome sequence from an archaic Denisovan individual. <em>Science</em>. 2012;338(6104):222–226. <a href="https://doi.org/10.1126/science.1224344" target="_blank">doi:10.1126/science.1224344</a></li>
+                    <li id="ref-8">The Nobel Assembly at Karolinska Institutet. The Nobel Prize in Physiology or Medicine 2022: press release. 3 October 2022. <a href="https://www.nobelprize.org/prizes/medicine/2022/press-release/" target="_blank">nobelprize.org</a></li>
+                    <li id="ref-9">Fu Q, Bai F, Rao H, et al. The proteome of the late Middle Pleistocene Harbin individual. <em>Science</em>. 2025;389(6761):704–707. <a href="https://doi.org/10.1126/science.adu9677" target="_blank">doi:10.1126/science.adu9677</a></li>
+                    <li id="ref-10">Jacobs GS, Hudjashov G, Saag L, et al. Multiple deeply divergent Denisovan ancestries in Papuans. <em>Cell</em>. 2019;177(4):1010–1021. <a href="https://doi.org/10.1016/j.cell.2019.02.035" target="_blank">doi:10.1016/j.cell.2019.02.035</a></li>
+                    <li id="ref-11">Green RE, Krause J, Briggs AW, et al. A draft sequence of the Neandertal genome. <em>Science</em>. 2010;328(5979):710–722. <a href="https://doi.org/10.1126/science.1188021" target="_blank">doi:10.1126/science.1188021</a></li>
+                    <li id="ref-12">Prüfer K, de Filippo C, Grote S, et al. A high-coverage Neandertal genome from Vindija Cave in Croatia. <em>Science</em>. 2017;358(6363):655–658. <a href="https://doi.org/10.1126/science.aao1887" target="_blank">doi:10.1126/science.aao1887</a></li>
+                    <li id="ref-13">Iasi LNM, Chintalapati M, Skov L, et al. Neanderthal ancestry through time: insights from genomes of ancient and present-day humans. <em>Science</em>. 2024;386(6727):eadq3010. <a href="https://doi.org/10.1126/science.adq3010" target="_blank">doi:10.1126/science.adq3010</a></li>
+                    <li id="ref-14">Dannemann M, Andrés AM, Kelso J. Introgression of Neandertal- and Denisovan-like haplotypes contributes to adaptive variation in human Toll-like receptors. <em>American Journal of Human Genetics</em>. 2016;98(1):22–33. <a href="https://doi.org/10.1016/j.ajhg.2015.11.015" target="_blank">doi:10.1016/j.ajhg.2015.11.015</a></li>
+                    <li id="ref-15">Simonti CN, Vernot B, Bastarache L, et al. The phenotypic legacy of admixture between modern humans and Neandertals. <em>Science</em>. 2016;351(6274):737–741. <a href="https://doi.org/10.1126/science.aad2149" target="_blank">doi:10.1126/science.aad2149</a></li>
+                    <li id="ref-16">Dannemann M, Kelso J. The contribution of Neanderthals to phenotypic variation in modern humans. <em>American Journal of Human Genetics</em>. 2017;101(4):578–589. <a href="https://doi.org/10.1016/j.ajhg.2017.09.010" target="_blank">doi:10.1016/j.ajhg.2017.09.010</a></li>
+                    <li id="ref-17">Sankararaman S, Mallick S, Dannemann M, et al. The genomic landscape of Neanderthal ancestry in present-day humans. <em>Nature</em>. 2014;507(7492):354–357. <a href="https://doi.org/10.1038/nature12961" target="_blank">doi:10.1038/nature12961</a></li>
+                    <li id="ref-18">Zeberg H, Pääbo S. The major genetic risk factor for severe COVID-19 is inherited from Neanderthals. <em>Nature</em>. 2020;587(7835):610–612. <a href="https://doi.org/10.1038/s41586-020-2818-3" target="_blank">doi:10.1038/s41586-020-2818-3</a></li>
+                    <li id="ref-19">Zeberg H, Pääbo S. A genomic region associated with protection against severe COVID-19 is inherited from Neandertals. <em>PNAS</em>. 2021;118(9):e2026309118. <a href="https://doi.org/10.1073/pnas.2026309118" target="_blank">doi:10.1073/pnas.2026309118</a></li>
+                    <li id="ref-20">Sankararaman S, Mallick S, Patterson N, Reich D. The combined landscape of Denisovan and Neanderthal ancestry in present-day humans. <em>Current Biology</em>. 2016;26(9):1241–1247. <a href="https://doi.org/10.1016/j.cub.2016.03.037" target="_blank">doi:10.1016/j.cub.2016.03.037</a></li>
+                    <li id="ref-21">Juric I, Aeschbacher S, Coop G. The strength of selection against Neanderthal introgression. <em>PLoS Genetics</em>. 2016;12(11):e1006340. <a href="https://doi.org/10.1371/journal.pgen.1006340" target="_blank">doi:10.1371/journal.pgen.1006340</a></li>
+                    <li id="ref-22">Dannemann M, Milaneschi Y, Yermakovich D, et al. Neandertal introgression partitions the genetic landscape of neuropsychiatric disorders and associated behavioral phenotypes. <em>Translational Psychiatry</em>. 2022;12:433. <a href="https://doi.org/10.1038/s41398-022-02196-2" target="_blank">doi:10.1038/s41398-022-02196-2</a></li>
+                </ol>
+            </section>
+
+            <a href="../index.html#writing" class="back-link">← Back to Writing</a>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Zeid Hamadeh</p>
+        </div>
+    </footer>
+</body>
+</html>
