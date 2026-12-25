@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zeid Hamadeh - Genomics & Medicine</title>
-    <meta name="description" content="PhD, MS3, Clinical Scientist and Genome Analyst">
+    <meta name="description" content="PhD, MS3, Genome Scientist">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -368,6 +368,103 @@
             line-height: 1.75;
         }
 
+        /* Latest: one featured piece each of research, writing and projects */
+        .latest {
+            padding: 64px 0 0;
+        }
+
+        .latest .section-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .latest-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .latest-card {
+            position: relative;
+        }
+
+        .latest-thumb {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fff;
+            margin-bottom: 1.1rem;
+        }
+
+        .latest-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .latest-card:hover .latest-thumb img {
+            transform: scale(1.03);
+        }
+
+        :root[data-theme="dark"] .latest-thumb img {
+            filter: brightness(0.88);
+        }
+
+        .latest-meta {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .latest-meta strong {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .latest-card h3 {
+            font-size: 1.1875rem;
+            font-weight: 400;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .latest-card h3 a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        /* The whole card is the link */
+        .latest-card h3 a::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 6px;
+        }
+
+        .latest-card:hover h3 a {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
+
+        .latest-card h3 a:focus-visible {
+            outline: none;
+        }
+
+        .latest-card h3 a:focus-visible::after {
+            outline: 2px solid var(--text-primary);
+            outline-offset: 6px;
+        }
+
+        .latest-card p {
+            font-size: 0.9375rem;
+            line-height: 1.65;
+            color: var(--text-secondary);
+        }
+
         .view-all {
             display: inline-block;
             color: var(--text-tertiary);
@@ -423,7 +520,11 @@
             }
 
             .nav-links {
-                gap: 1.25rem;
+                gap: clamp(0.6rem, 3.2vw, 1.25rem);
+            }
+
+            .nav-links a {
+                font-size: 0.875rem;
             }
 
             .hero h1 {
@@ -432,6 +533,11 @@
 
             .hero .subtitle {
                 font-size: 1.125rem;
+            }
+
+            .latest-grid {
+                grid-template-columns: 1fr;
+                gap: 2.75rem;
             }
 
             .device-phone {
@@ -477,7 +583,7 @@
         <div class="container">
             <section class="hero">
                 <h1 id="mainTitle">Zeid Hamadeh</h1>
-                <p class="subtitle">PhD, MS3, Scientist & Genome Analyst</p>
+                <p class="subtitle">PhD, MS3, Genome Scientist</p>
                 
                 <div class="bio">
                     <p>I'm a former Genome Scientist at Vancouver General Hospital and a current third-year medical student at the University of British Columbia. My work focused on medical genetics, next-generation sequencing technologies, and equity in genomic medicine.</p>
@@ -491,16 +597,45 @@
                 </div>
             </section>
 
+            <section class="latest">
+                <div class="section-header">
+                    <h2 class="section-title">Latest</h2>
+                </div>
+
+                <div class="latest-grid">
+                    <article class="latest-card">
+                        <div class="latest-thumb"><img src="media/latest/optical-genome-mapping.jpg" alt="" width="800" height="450"></div>
+                        <div class="latest-meta"><strong>Research</strong> · J Mol Diagn, 2026</div>
+                        <h3><a href="projects/ogm-acute-leukemia.html">Optical Genome Mapping in Acute Leukemia</a></h3>
+                        <p>In the first 200 cases, it changed the diagnosis or risk group for 18 percent.</p>
+                    </article>
+
+                    <article class="latest-card">
+                        <div class="latest-thumb"><img src="media/latest/genomic-gap-talk.jpg" alt="" width="800" height="450"></div>
+                        <div class="latest-meta"><strong>Writing</strong> · TED Editor's Pick</div>
+                        <h3><a href="global-genomic-gap/">The Global Genomic Gap</a></h3>
+                        <p>My TEDxUBC talk, rewritten with new data. The genomes medicine has ignored are the most valuable ones we have.</p>
+                    </article>
+
+                    <article class="latest-card">
+                        <div class="latest-thumb"><img src="media/latest/study-medicine.jpg" alt="" width="800" height="450"></div>
+                        <div class="latest-meta"><strong>Project</strong> · studymed.ca</div>
+                        <h3><a href="https://www.studymed.ca" target="_blank" rel="noopener">Study Medicine</a></h3>
+                        <p>A question bank for medical students, with ECG, imaging, disease and differential libraries.</p>
+                    </article>
+                </div>
+            </section>
+
             <section class="section">
                 <div class="section-header">
-                    <div class="section-title">Recent Work</div>
+                    <div class="section-title">More</div>
                     <h2 class="section-subtitle">Research</h2>
                 </div>
 
                 <div class="preview-list">
                     <div class="preview-item">
-                        <h3><a href="projects/ogm-acute-leukemia.html">Optical Genome Mapping</a></h3>
-                        <p>Clinical implementation of advanced genome analysis technology at Vancouver General Hospital.</p>
+                        <h3><a href="https://pubmed.ncbi.nlm.nih.gov/39638560/" target="_blank">HPV Integration and Cancer Genome Regulation</a></h3>
+                        <p>Long-read sequencing of cervical cancer genomes reveals diverse HPV integration architectures and allele-specific effects on gene regulation.</p>
                     </div>
                     <div class="preview-item">
                         <h3><a href="projects/single-cell-sequencing.html">Single-Cell Sequencing</a></h3>
@@ -517,22 +652,22 @@
 
             <section class="section">
                 <div class="section-header">
-                    <div class="section-title">Latest Articles</div>
-                    <h2 class="section-subtitle">Recent Writing</h2>
+                    <div class="section-title">More</div>
+                    <h2 class="section-subtitle">Writing</h2>
                 </div>
 
                 <div class="preview-list">
                     <div class="preview-item">
+                        <h3><a href="writing/cancer-time.html">Further Up the Curve</a></h3>
+                        <p>Mice get cancer in three years. We take decades, and elephants mostly dodge it. One simple curve helps explain all three.</p>
+                    </div>
+                    <div class="preview-item">
+                        <h3><a href="writing/synthetic-biology-2026.html">A Drug Named After One Baby</a></h3>
+                        <p>The first medicine ever built for a single person, enzymes in folds evolution never found, and a cell assembled from a parts list. Where synthetic biology actually stands.</p>
+                    </div>
+                    <div class="preview-item">
                         <h3><a href="writing/elephant-cancer.html">Why Elephants Almost Never Get Cancer</a></h3>
                         <p>An elephant has a hundred times more cells than you and lives as long. It should be riddled with tumours. Twenty copies of one gene are part of the reason it isn't.</p>
-                    </div>
-                    <div class="preview-item">
-                        <h3><a href="writing/archaic-dna.html">The Two Percent That Isn't Yours</a></h3>
-                        <p>Neanderthal and Denisovan DNA still decides who breathes easily at altitude and who ends up in intensive care.</p>
-                    </div>
-                    <div class="preview-item">
-                        <h3><a href="writing/crispr-babies.html">The CRISPR Babies, Eight Years On</a></h3>
-                        <p>I was in the room when He Jiankui announced the first gene-edited babies. What he actually did, and whether it will happen again.</p>
                     </div>
                 </div>
 
@@ -541,16 +676,11 @@
 
             <section class="section">
                 <div class="section-header">
-                    <div class="section-title">In Progress</div>
-                    <h2 class="section-subtitle">Current Projects</h2>
+                    <div class="section-title">More</div>
+                    <h2 class="section-subtitle">Projects</h2>
                 </div>
 
                 <div class="preview-list">
-                    <div class="preview-item">
-                        <h3><a href="#projects">Study Medicine</a></h3>
-                        <p>Open study platform for medical students: a question bank plus ECG, imaging, disease and differential libraries.</p>
-                    </div>
-
                     <div class="preview-item">
                         <h3><a href="#projects">COVID-19 Trend Tracker</a></h3>
                         <p>Interactive R Shiny dashboard for visualizing global COVID-19 trends with R₀ estimation and rolling averages.</p>
@@ -647,6 +777,20 @@
                 </div>
 
                 <div class="items-list">
+                    <div class="item">
+                        <div class="item-meta">Oncology · Ageing · 2026</div>
+                        <h3><a href="writing/cancer-time.html">Further Up the Curve</a></h3>
+                        <p>What a mouse, an elephant and a few unlucky families can tell us about how cancer starts.</p>
+                        <p class="additional-info">Every cell slowly collects damage to its DNA until, sometimes, it tips over. How many cells you have, how well they repair themselves and the genes you were born with decide how fast you get there.</p>
+                    </div>
+
+                    <div class="item">
+                        <div class="item-meta">Synthetic Biology · Medicine · 2026</div>
+                        <h3><a href="writing/synthetic-biology-2026.html">A Drug Named After One Baby</a></h3>
+                        <p>Where synthetic biology actually stands in 2026, in four things that happened and four problems none of them solved.</p>
+                        <p class="additional-info">A drug with one baby's initials in its name, enzymes built in folds evolution never tried, a cell assembled from purified parts that runs five generations, and the DNA screening software that was patched only after someone checked whether it worked.</p>
+                    </div>
+
                     <div class="item">
                         <div class="item-meta">Evolution · Oncology · 2026</div>
                         <h3><a href="writing/elephant-cancer.html">Why Elephants Almost Never Get Cancer</a></h3>

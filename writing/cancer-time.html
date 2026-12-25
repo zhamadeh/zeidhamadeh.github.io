@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Further Up the Curve - Zeid Hamadeh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #0a0a0a;
+            --text-secondary: #525252;
+            --text-tertiary: #a3a3a3;
+            --border: #e4e0d7;
+            --bg: #f7f5f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(247, 245, 240, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        article {
+            padding: 140px 0 100px;
+        }
+
+        .article-meta {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .article-content h2 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .article-content h3 {
+            font-size: 1.375rem;
+            font-weight: 500;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .article-content ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .article-content em {
+            font-style: italic;
+        }
+
+        .article-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .article-content a {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            article {
+                padding: 120px 0 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .article-subtitle {
+                font-size: 1.125rem;
+            }
+        }
+
+        /* Stack the logo above the five nav links on small screens */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 1.25rem;
+            }
+        }
+
+        /* Inline SVG figures */
+        :root {
+            --fig-ink: #0a0a0a;
+            --fig-ink-soft: #8a8a8a;
+            --fig-grid: #e4e0d7;
+            --fig-series-1: #2a78d6;
+            --fig-series-2: #eb6834;
+        }
+        :root[data-theme="dark"] {
+            --fig-ink: #ecebe7;
+            --fig-ink-soft: #8d8d89;
+            --fig-grid: #2b2a27;
+            --fig-series-1: #3987e5;
+            --fig-series-2: #d95926;
+        }
+        .figure { margin: 2.5rem 0; }
+        .figure svg { width: 100%; height: auto; display: block; }
+        .figure figcaption { font-size: 0.9rem; color: var(--text-tertiary); margin-top: 0.75rem; line-height: 1.55; }
+        .figure text { font-family: 'Inter', -apple-system, sans-serif; }
+        .figure .lbl { fill: var(--text-primary); font-size: 13px; }
+        .figure .lbl-s { fill: var(--text-secondary); font-size: 12px; }
+        .figure .lbl-t { fill: var(--text-tertiary); font-size: 11px; }
+        .figure .val { fill: var(--text-primary); font-size: 13px; font-weight: 500; }
+        .figure .grid { stroke: var(--fig-grid); stroke-width: 1; }
+        .figure .axis { stroke: var(--fig-ink-soft); stroke-width: 1; }
+        .figure .bar { fill: var(--fig-ink); }
+        .figure .bar-soft { fill: var(--fig-ink-soft); }
+        .figure .s1 { fill: var(--fig-series-1); }
+        .figure .s2 { fill: var(--fig-series-2); }
+        /* Animated figures for this article */
+        .figure.simple { padding: 1.25rem; border: 1px solid var(--border); border-radius: 10px; }
+        .fig-title { font-weight: 500; color: var(--text-primary); }
+        .fig-sub { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem; }
+        .fig-btn { font: inherit; font-size: 0.8125rem; margin-top: 0.75rem; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
+        .fig-btn:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
+        .figure.simple text { fill: var(--text-secondary); font-size: 12px; }
+        .figure .tip { stroke: var(--fig-series-2); stroke-width: 1.25; stroke-dasharray: 5 5; }
+        .figure.simple text.tip-label { fill: var(--fig-series-2); }
+        .figure .trail { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem; font-variant-numeric: tabular-nums; }
+        .legend b, .legend .phase { color: var(--text-primary); font-weight: 500; }
+        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.45rem; }
+        .k-ink { background: var(--fig-ink); } .k-blue { background: var(--fig-series-1); } .k-hot { background: var(--fig-series-2); }
+        @media (max-width: 600px) { .figure.simple { padding: 1rem; } .figure.simple text { font-size: 16px; } }
+    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/motion.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">Zeid Hamadeh</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#writing">Writing</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="mailto:zeid.hamadeh@ubc.ca">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <div class="article-meta">Oncology · Ageing</div>
+            <h1>Further Up the Curve</h1>
+            <p class="article-subtitle">What a mouse, an elephant and a few unlucky families can tell us about how cancer starts</p>
+
+            <div class="article-content">
+                <p>Mice get cancer the way we do. It is rare when they are young, then more and more common as they age. The difference is the clock. A mouse runs through in about three years what takes us eighty.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>That is strange when you think about it. We have thousands of times more cells than a mouse, and any one of them could turn cancerous. We also live far longer. We ought to be riddled with tumours before we finish school. Why aren't we?</p>
+
+                <p>I spent my PhD studying how cells keep their DNA in order, and I think the answer comes down to one simple picture.</p>
+
+                <h2>One curve</h2>
+
+                <p>Every cell in your body is slowly collecting mutations, small errors in its DNA. Most do nothing at all. Healthy people carry thousands of them, including some in genes linked to cancer.<sup class="cite"><a href="#ref-2">2</a></sup></p>
+
+                <p>But if enough of them land in the wrong places, the cell loses its grip on its own DNA. Breaks go unrepaired. Whole chunks get lost or copied twice. This is called genome instability, and most cancers have it.<sup class="cite"><a href="#ref-3">3</a></sup> It is a tipping point, because an unstable cell makes new mistakes much faster than a healthy one. The slow climb becomes a snowball.</p>
+
+                <figure class="figure simple" id="fig-curve">
+                    <div class="fig-title">The curve</div>
+                    <div class="fig-sub">One cell, over a lifetime.</div>
+                    <svg viewBox="0 0 480 240" role="img" aria-label="A dot climbs slowly as DNA damage builds up, crosses a tipping point, then shoots upward."></svg>
+                    <div class="legend"><span class="phase">Damage builds slowly</span></div>
+                    <button class="fig-btn" type="button">Replay</button>
+                    <figcaption>A sketch of the idea, not real measurements.</figcaption>
+                </figure>
+
+                <p>So cancer is largely a question of how quickly you move along that curve. Two things matter most: how many cells you have, and how well they look after their DNA.</p>
+
+                <h2>More cells, more chances</h2>
+
+                <p>Each cell is a lottery ticket you don't want to win. The more you hold, the greater the chance that one of them comes up. You can see this among people. For every extra 10 centimetres of height, the risk of cancer goes up by about 10 percent, roughly what you'd predict from the extra cells alone.<sup class="cite"><a href="#ref-4">4</a></sup></p>
+
+                <p>If that were the whole story, mice would hardly ever get cancer and elephants would all die of it.</p>
+
+                <h2>Better care, slower climb</h2>
+
+                <p>The other half is repair. In 2022, scientists counted the mutations in cells from 16 kinds of mammal. A mouse cell picked up about 800 a year. A human cell picked up 47.<sup class="cite"><a href="#ref-5">5</a></sup></p>
+
+                <figure class="figure simple" id="fig-species">
+                    <div class="fig-title">A mouse and a person</div>
+                    <div class="fig-sub">Mutations in a single cell, year by year.</div>
+                    <svg viewBox="0 0 480 260" role="img" aria-label="Mouse mutations rise almost vertically to about 2,400 by age 3. Human mutations rise slowly to about 3,900 by age 83."></svg>
+                    <div class="legend"><span><i class="k-hot"></i>Mouse: <b data-c="mouse">0</b></span><span><i class="k-ink"></i>Person: <b data-c="human">0</b></span></div>
+                    <button class="fig-btn" type="button">Replay</button>
+                    <figcaption>Drawn from rates measured in cells lining the gut: about 796 new mutations a year in mice and 47 in people.<sup class="cite"><a href="#ref-5">5</a></sup></figcaption>
+                </figure>
+
+                <p>The mouse and the person end up in a similar place, with a few thousand mutations per cell. The mouse just gets there about 17 times faster. Across the animals in the study, the longer a species lived, the more slowly its mutations built up. Other work has found that long-lived rodents are better at mending broken DNA than short-lived ones.<sup class="cite"><a href="#ref-6">6</a></sup></p>
+
+                <p>Then there is the elephant. It has around a hundred times as many cells as you, yet only about 5 percent of elephants die of cancer, compared with 11 to 25 percent of people. One reason seems to be a gene called <em>TP53</em>, which tells badly damaged cells to die. We have two copies. Elephants have about 40, and their damaged cells are quicker to self-destruct.<sup class="cite"><a href="#ref-7">7</a></sup> More tickets, but the bad ones get torn up. I've told <a href="elephant-cancer.html">that story</a> separately.</p>
+
+                <h2>Born further up</h2>
+
+                <p>The same picture explains why cancer runs in some families. A few people inherit a fault in the very genes that protect their DNA.</p>
+
+                <p><strong>BRCA1 and BRCA2</strong> help mend broken DNA. Women born with a faulty copy have about a 70 percent chance of breast cancer by 80, and the risk starts climbing in early adulthood.<sup class="cite"><a href="#ref-8">8</a></sup></p>
+
+                <p><strong>TP53</strong> is the gene elephants have so much of. Among people born with only one working copy, half of the women have had cancer by 31, and half of the men by 46.<sup class="cite"><a href="#ref-9">9</a></sup></p>
+
+                <p><strong>BLM</strong> keeps DNA tidy while it is being copied. People with no working copy have Bloom syndrome. Their DNA is unstable from the start, and an estimated 83 percent have had cancer by the age of 40.<sup class="cite"><a href="#ref-10">10</a></sup> My PhD was on a close relative of this gene, <em>RECQL5</em>. Human cells without it have less stable DNA too.<sup class="cite"><a href="#ref-11">11</a></sup></p>
+
+                <figure class="figure simple" id="fig-start">
+                    <div class="fig-title">Three starting points</div>
+                    <div class="fig-sub">The same curve, with a different start or a different speed.</div>
+                    <svg viewBox="0 0 480 240" role="img" aria-label="Three dots climb. One starts higher and one climbs faster; both cross the tipping point well before the typical one."></svg>
+                    <div class="legend"><span><i class="k-ink"></i>Most people</span><span><i class="k-blue"></i>A head start (BRCA, TP53)</span><span><i class="k-hot"></i>A faster climb (BLM)</span></div>
+                    <button class="fig-btn" type="button">Replay</button>
+                    <figcaption>A sketch, not patient data. In real life the two overlap, because a head start often leads to a faster climb.</figcaption>
+                </figure>
+
+                <p>These families don't get a different disease. They are on the same curve as everyone else, further along it.</p>
+
+                <h2>Good enough, for long enough</h2>
+
+                <p>Why didn't evolution just give us perfect repair? Because it didn't need to. A wild mouse is likely to be eaten long before cancer catches it, so there is little to gain from careful upkeep. We take decades to grow up and raise children, so our cells are built to hold the line for decades. After that, evolution has much less reason to care.<sup class="cite"><a href="#ref-12">12</a></sup> The protection fades, old tissues give damaged cells more room to grow, and the curve steepens.</p>
+
+                <p>Luck still plays a large part, and nobody can say exactly where they are on the curve. But we can change how fast we climb. Not smoking and staying out of the midday sun both mean fewer mutations. Knowing you carry a <em>BRCA</em> fault means doctors can start looking early.</p>
+
+                <p>A mouse gets three years. An elephant gets sixty or more, with a body a hundred times the size of ours. Neither has escaped the curve. One has just found a slower way up.</p>
+            </div>
+
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">Peto R, Roe FJ, Lee PN, Levy L, Clack J. Cancer and ageing in mice and men. <em>British Journal of Cancer</em>. 1975;32(4):411–426. <a href="https://doi.org/10.1038/bjc.1975.242" target="_blank">doi:10.1038/bjc.1975.242</a></li>
+                    <li id="ref-2">Lawson ARJ, Abascal F, Nicola PA, et al. Somatic mutation and selection at population scale. <em>Nature</em>. 2025;647(8089):411–420. <a href="https://doi.org/10.1038/s41586-025-09584-w" target="_blank">doi:10.1038/s41586-025-09584-w</a></li>
+                    <li id="ref-3">Negrini S, Gorgoulis VG, Halazonetis TD. Genomic instability: an evolving hallmark of cancer. <em>Nature Reviews Molecular Cell Biology</em>. 2010;11(3):220–228. <a href="https://doi.org/10.1038/nrm2858" target="_blank">doi:10.1038/nrm2858</a></li>
+                    <li id="ref-4">Nunney L. Size matters: height, cell number and a person's risk of cancer. <em>Proceedings of the Royal Society B</em>. 2018;285(1889):20181743. <a href="https://doi.org/10.1098/rspb.2018.1743" target="_blank">doi:10.1098/rspb.2018.1743</a></li>
+                    <li id="ref-5">Cagan A, Baez-Ortega A, Brzozowska N, et al. Somatic mutation rates scale with lifespan across mammals. <em>Nature</em>. 2022;604(7906):517–524. <a href="https://doi.org/10.1038/s41586-022-04618-z" target="_blank">doi:10.1038/s41586-022-04618-z</a></li>
+                    <li id="ref-6">Tian X, Firsanov D, Zhang Z, et al. SIRT6 is responsible for more efficient DNA double-strand break repair in long-lived species. <em>Cell</em>. 2019;177(3):622–638. <a href="https://doi.org/10.1016/j.cell.2019.03.043" target="_blank">doi:10.1016/j.cell.2019.03.043</a></li>
+                    <li id="ref-7">Abegglen LM, Caulin AF, Chan A, et al. Potential mechanisms for cancer resistance in elephants and comparative cellular response to DNA damage in humans. <em>JAMA</em>. 2015;314(17):1850–1860. <a href="https://doi.org/10.1001/jama.2015.13134" target="_blank">doi:10.1001/jama.2015.13134</a></li>
+                    <li id="ref-8">Kuchenbaecker KB, Hopper JL, Barnes DR, et al. Risks of breast, ovarian, and contralateral breast cancer for <em>BRCA1</em> and <em>BRCA2</em> mutation carriers. <em>JAMA</em>. 2017;317(23):2402–2416. <a href="https://doi.org/10.1001/jama.2017.7112" target="_blank">doi:10.1001/jama.2017.7112</a></li>
+                    <li id="ref-9">Mai PL, Best AF, Peters JA, et al. Risks of first and subsequent cancers among <em>TP53</em> mutation carriers in the National Cancer Institute Li-Fraumeni syndrome cohort. <em>Cancer</em>. 2016;122(23):3673–3681. <a href="https://doi.org/10.1002/cncr.30248" target="_blank">doi:10.1002/cncr.30248</a></li>
+                    <li id="ref-10">Sugrañes TA, Flanagan M, Thomas C, Chang VY, Walsh M, Cunniff C. Age of first cancer diagnosis and survival in Bloom syndrome. <em>Genetics in Medicine</em>. 2022;24(7):1476–1484. <a href="https://doi.org/10.1016/j.gim.2022.03.008" target="_blank">doi:10.1016/j.gim.2022.03.008</a></li>
+                    <li id="ref-11">Hamadeh Z. The role of RECQL5 helicase in suppressing genome instability [PhD thesis]. University of British Columbia; 2024. <a href="https://open.library.ubc.ca" target="_blank">open.library.ubc.ca</a></li>
+                    <li id="ref-12">De Dominici M, DeGregori J. Of barriers and loops: how evolution limits most cancer risks to older ages. <em>Cancer Discovery</em>. 2026;16(1):16–34. <a href="https://doi.org/10.1158/2159-8290.CD-25-0779" target="_blank">doi:10.1158/2159-8290.CD-25-0779</a></li>
+                </ol>
+            </section>
+
+            <a href="../index.html#writing" class="back-link">← Back to Writing</a>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Zeid Hamadeh</p>
+        </div>
+    </footer>
+    <script>
+    (function () {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const INK = 'var(--fig-ink)', BLUE = 'var(--fig-series-1)', HOT = 'var(--fig-series-2)';
+        const el = (tag, attrs, parent, text) => {
+            const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+            for (const k in attrs) n.setAttribute(k, attrs[k]);
+            if (text) n.textContent = text;
+            parent.appendChild(n);
+            return n;
+        };
+
+        // Play once when scrolled into view, and again on Replay. draw(p) takes progress 0 to 1.
+        function player(fig, seconds, draw) {
+            let raf = null;
+            const play = () => {
+                cancelAnimationFrame(raf);
+                if (reduce) { draw(1); return; }
+                const t0 = performance.now();
+                const tick = now => {
+                    const p = Math.min(Math.max(now - t0, 0) / (seconds * 1000), 1);
+                    draw(p);
+                    if (p < 1) raf = requestAnimationFrame(tick);
+                };
+                raf = requestAnimationFrame(tick);
+            };
+            fig.querySelector('.fig-btn').addEventListener('click', play);
+            draw(reduce ? 1 : 0);
+            if (reduce || !('IntersectionObserver' in window)) { draw(1); return; }
+            const io = new IntersectionObserver(es => {
+                if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); }
+            }, { threshold: 0.6 });
+            io.observe(fig.querySelector('svg'));
+        }
+
+        // A coloured line with a dot at its tip; f(p) gives the height (0 to 1) at progress p
+        function runner(svg, color, f, X, Y, end) {
+            const path = el('path', { class: 'trail', style: 'stroke:' + color }, svg);
+            const dot = el('circle', { r: 6, style: 'fill:' + color }, svg);
+            return p => {
+                const q = Math.min(p, end), n = 160;
+                let d = '';
+                for (let i = 0; i <= n; i++) { const t = q * i / n; d += (i ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(f(t)).toFixed(1); }
+                path.setAttribute('d', d);
+                dot.setAttribute('cx', X(q)); dot.setAttribute('cy', Y(f(q)));
+            };
+        }
+
+        // Damage climbs steadily to the tipping point, then snowballs
+        const TIP = 0.5;
+        const climb = (start, rate) => {
+            const tc = (TIP - start) / rate, k = 14;
+            const f = t => t < tc ? start + rate * t : TIP + (rate / k) * (Math.exp(k * (t - tc)) - 1);
+            const top = tc + Math.log(1 + (1 - TIP) * k / rate) / k;
+            return { f, tc, end: Math.min(top, 1) };
+        };
+
+        function curveChart(fig, seconds, lines, onDraw) {
+            const svg = fig.querySelector('svg');
+            const X = t => 28 + t * 436, Y = v => 208 - v * 190;
+            el('line', { class: 'axis', x1: 28, x2: 464, y1: 208, y2: 208 }, svg);
+            el('line', { class: 'axis', x1: 28, x2: 28, y1: 12, y2: 208 }, svg);
+            el('text', { x: 28, y: 230 }, svg, 'Birth');
+            el('text', { x: 464, y: 230, 'text-anchor': 'end' }, svg, 'Old age');
+            el('text', { x: 18, y: 110, 'text-anchor': 'middle', transform: 'rotate(-90 18 110)' }, svg, 'DNA damage');
+            el('line', { class: 'tip', x1: 28, x2: 464, y1: Y(TIP), y2: Y(TIP) }, svg);
+            el('text', { class: 'tip-label', x: 38, y: Y(TIP) - 9 }, svg, 'Tipping point');
+            const runs = lines.map(l => runner(svg, l.color, l.c.f, X, Y, l.c.end));
+            player(fig, seconds, p => { runs.forEach(r => r(p)); if (onDraw) onDraw(p); });
+        }
+
+        const one = climb(0, 0.72);
+        const f1 = document.getElementById('fig-curve'), phase = f1.querySelector('.phase');
+        curveChart(f1, 7, [{ color: INK, c: one }], p => {
+            phase.textContent = p < one.tc ? 'Damage builds slowly' : p < one.tc + 0.06 ? 'The genome becomes unstable' : 'Damage snowballs';
+        });
+
+        curveChart(document.getElementById('fig-start'), 7, [
+            { color: INK, c: climb(0, 0.46) },
+            { color: BLUE, c: climb(0.22, 0.46) },
+            { color: HOT, c: climb(0, 1.15) }
+        ]);
+
+        // Measured rates (Cagan et al., 2022), drawn on one shared scale of years
+        (function () {
+            const fig = document.getElementById('fig-species'), svg = fig.querySelector('svg');
+            const YEARS = 83, MAX = 4000, MOUSE = 3;
+            const X = t => 62 + t * 400, Y = v => 218 - v * 196;
+            [0, 2000, 4000].forEach(v => {
+                el('line', { class: v ? 'grid' : 'axis', x1: 62, x2: 462, y1: Y(v / MAX), y2: Y(v / MAX) }, svg);
+                el('text', { x: 54, y: Y(v / MAX) + 4, 'text-anchor': 'end' }, svg, v.toLocaleString('en'));
+            });
+            [0, 20, 40, 60, 80].forEach(a => el('text', { x: X(a / YEARS), y: 240, 'text-anchor': 'middle' }, svg, a === 80 ? '80 years' : String(a)));
+            const mouse = runner(svg, HOT, t => 796 * t * YEARS / MAX, X, Y, MOUSE / YEARS);
+            const human = runner(svg, INK, t => 47 * t * YEARS / MAX, X, Y, 1);
+            const show = (k, rate, yrs) => {
+                const v = Math.round(rate * yrs / 100) * 100;
+                fig.querySelector('[data-c=' + k + ']').textContent = v.toLocaleString('en') + ' by age ' + Math.floor(yrs + 1e-6);
+            };
+            player(fig, 9, p => {
+                human(p); mouse(p);
+                show('mouse', 796, Math.min(p * YEARS, MOUSE));
+                show('human', 47, p * YEARS);
+            });
+        })();
+    })();
+    </script>
+</body>
+</html>

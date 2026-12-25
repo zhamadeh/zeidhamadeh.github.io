@@ -9,7 +9,7 @@
 
     const REVEAL_SELECTOR = [
         '.hero .subtitle', '.hero .bio', '.hero .links',
-        '.section-header', '.preview-item', '.item', '.view-all',
+        '.section-header', '.latest-card', '.preview-item', '.item', '.view-all',
         '.article-meta', '.article-subtitle', '.article-content > *',
         '.project-media', '.back-link'
     ].join(',');

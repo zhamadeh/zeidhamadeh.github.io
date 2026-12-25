@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Drug Named After One Baby - Zeid Hamadeh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #0a0a0a;
+            --text-secondary: #525252;
+            --text-tertiary: #a3a3a3;
+            --border: #e4e0d7;
+            --bg: #f7f5f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(247, 245, 240, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        article {
+            padding: 140px 0 100px;
+        }
+
+        .article-meta {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .article-content h2 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .article-content h3 {
+            font-size: 1.375rem;
+            font-weight: 500;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .article-content ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .article-content em {
+            font-style: italic;
+        }
+
+        .article-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .article-content a {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            article {
+                padding: 120px 0 80px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .article-subtitle {
+                font-size: 1.125rem;
+            }
+        }
+
+        /* Stack the logo above the five nav links on small screens */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 1.25rem;
+            }
+        }
+
+        /* Inline SVG figures */
+        :root {
+            --fig-ink: #0a0a0a;
+            --fig-ink-soft: #8a8a8a;
+            --fig-grid: #e4e0d7;
+            --fig-series-1: #2a78d6;
+            --fig-series-2: #eb6834;
+        }
+        :root[data-theme="dark"] {
+            --fig-ink: #ecebe7;
+            --fig-ink-soft: #8d8d89;
+            --fig-grid: #2b2a27;
+            --fig-series-1: #3987e5;
+            --fig-series-2: #d95926;
+        }
+        .figure { margin: 2.5rem 0; }
+        .figure svg { width: 100%; height: auto; display: block; }
+        .figure figcaption { font-size: 0.9rem; color: var(--text-tertiary); margin-top: 0.75rem; line-height: 1.55; }
+        .figure text { font-family: 'Inter', -apple-system, sans-serif; }
+        .figure .lbl { fill: var(--text-primary); font-size: 13px; }
+        .figure .lbl-s { fill: var(--text-secondary); font-size: 12px; }
+        .figure .lbl-t { fill: var(--text-tertiary); font-size: 11px; }
+        .figure .val { fill: var(--text-primary); font-size: 13px; font-weight: 500; }
+        .figure .grid { stroke: var(--fig-grid); stroke-width: 1; }
+        .figure .axis { stroke: var(--fig-ink-soft); stroke-width: 1; }
+        .figure .bar { fill: var(--fig-ink); }
+        .figure .bar-soft { fill: var(--fig-ink-soft); }
+        .figure .s1 { fill: var(--fig-series-1); }
+        .figure .s2 { fill: var(--fig-series-2); }
+    </style>
+    <link rel="stylesheet" href="../assets/css/article.css">
+    <link rel="stylesheet" href="../assets/css/motion.css">
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/motion.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">Zeid Hamadeh</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#writing">Writing</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="mailto:zeid.hamadeh@ubc.ca">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <article>
+            <div class="article-meta">Synthetic Biology · Medicine</div>
+            <h1>A Drug Named After One Baby</h1>
+            <p class="article-subtitle">Where synthetic biology actually stands in 2026, in four things that happened and four problems none of them solved</p>
+
+            <div class="article-content">
+                <p>The drug is called kayjayguran abengcemeran. Say the first word aloud and you can hear where it came from. Kay-jay. KJ, for the baby it was made for. His parents, Kyle and Nicole Muldoon, call him KJ, and the team at the Children's Hospital of Philadelphia who built the drug shortened its name to k-abe. It is the first gene-editing therapy ever designed, manufactured and given to a single person, built around a mutation so rare it does not appear at all in the main public catalogue of human genetic variation.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>KJ was born in August 2024 and started to fade within two days. He was lethargic and struggling to breathe, and the blood test that explained it came back with an ammonia level above 1,000 micromoles per litre, against a normal range of 9 to 33. He had carbamoyl phosphate synthetase 1 deficiency, a break in the first step of the urea cycle, the pathway that turns the nitrogen left over from digesting protein into something the kidneys can throw away. Without it, protein becomes poison. The condition affects roughly one newborn in 1.3 million and kills about half of the infants who present in the first days of life.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>The standard offer is a liver transplant. The problem with that offer is arithmetic. Babies need to grow before a surgeon can transplant them, and every week of waiting carries another chance of an ammonia crisis and another increment of permanent brain injury. KJ was listed for transplant at five months. Rebecca Ahrens-Nicklas, who runs the gene therapy programme for inherited metabolic disorders at the hospital, offered his parents something else instead.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <h2>Six months</h2>
+
+                <p>KJ carried two different broken copies of the gene, one from each parent. The paternal one turned a single letter from C to T, and in doing so created a stop signal in the middle of the protein. That kind of error is the ideal target for base editing, a refinement of CRISPR that chemically converts one letter into another without cutting the DNA strand in half. The team needed an editor that would flip that letter back, and a guide RNA to take it to that one address.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>What makes the case remarkable is not the biology but the clock. One month after KJ was born, the team had built his exact variant into cultured liver cells so they had something to test against. At two months they had screened editors and guides and picked a winner. At five months they had editing data from mice carrying his variant, a safety study in monkeys, and a clinical batch of the drug. The application went to the regulator at six months and was approved in a week. On day 208 of his life, KJ received an infusion of lipid nanoparticles carrying the instructions to make the editor inside his own liver cells.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <figure class="figure">
+                    <svg viewBox="0 0 720 330" role="img" aria-label="Timeline of KJ Muldoon's first 256 days, marking diagnosis at day 2, his variant built into test cells at one month, the base editor chosen at two months, animal studies and clinical batch at five months, and two infusions on days 208 and 230.">
+                        <line class="axis" x1="60" x2="680" y1="170" y2="170"/>
+                        <line class="grid" x1="60" x2="60" y1="160" y2="180"/>
+                        <line class="grid" x1="203" x2="203" y1="160" y2="180"/>
+                        <line class="grid" x1="346" x2="346" y1="160" y2="180"/>
+                        <line class="grid" x1="489" x2="489" y1="160" y2="180"/>
+                        <line class="grid" x1="632" x2="632" y1="160" y2="180"/>
+                        <text class="lbl-t" x="60" y="198" text-anchor="middle">birth</text>
+                        <text class="lbl-t" x="203" y="198" text-anchor="middle">60 days</text>
+                        <text class="lbl-t" x="346" y="198" text-anchor="middle">120</text>
+                        <text class="lbl-t" x="489" y="198" text-anchor="middle">180</text>
+                        <text class="lbl-t" x="632" y="198" text-anchor="middle">240</text>
+
+                        <line class="axis" x1="62" x2="62" y1="100" y2="164"/>
+                        <circle class="s1" cx="62" cy="170" r="5"/>
+                        <text class="val" x="56" y="78">Day 2</text>
+                        <text class="lbl-s" x="56" y="94">Ammonia above 1,000 µmol/L</text>
+
+                        <line class="axis" x1="132" x2="132" y1="176" y2="240"/>
+                        <circle class="s1" cx="132" cy="170" r="5"/>
+                        <text class="val" x="132" y="258" text-anchor="middle">Month 1</text>
+                        <text class="lbl-s" x="132" y="274" text-anchor="middle">His variant built</text>
+                        <text class="lbl-s" x="132" y="290" text-anchor="middle">into test cells</text>
+
+                        <line class="axis" x1="203" x2="203" y1="118" y2="164"/>
+                        <circle class="s1" cx="203" cy="170" r="5"/>
+                        <text class="val" x="246" y="112" text-anchor="middle">Month 2</text>
+                        <text class="lbl-s" x="246" y="128" text-anchor="middle">Editor and guide chosen</text>
+
+                        <line class="axis" x1="418" x2="418" y1="176" y2="222"/>
+                        <circle class="s1" cx="418" cy="170" r="5"/>
+                        <text class="val" x="418" y="240" text-anchor="middle">Month 5</text>
+                        <text class="lbl-s" x="418" y="256" text-anchor="middle">Mouse and monkey studies,</text>
+                        <text class="lbl-s" x="418" y="272" text-anchor="middle">clinical batch made</text>
+
+                        <line class="axis" x1="556" x2="556" y1="100" y2="164"/>
+                        <circle class="s2" cx="556" cy="170" r="6"/>
+                        <text class="val" x="556" y="78" text-anchor="middle">Day 208</text>
+                        <text class="lbl-s" x="556" y="94" text-anchor="middle">First infusion</text>
+
+                        <line class="axis" x1="608" x2="608" y1="176" y2="300"/>
+                        <circle class="s2" cx="608" cy="170" r="6"/>
+                        <text class="val" x="620" y="300">Day 230</text>
+                        <text class="lbl-s" x="620" y="316">Second infusion</text>
+                    </svg>
+                    <figcaption>KJ Muldoon's first eight months. The drug was designed, tested in cells and animals, manufactured and authorised in the time it takes most therapies to clear a single preclinical milestone. Orange marks the two infusions, on days 208 and 230. Dates and events from Musunuru et al., 2025.<sup class="cite"><a href="#ref-1">1</a></sup></figcaption>
+                </figure>
+
+                <p>The results, published in the <em>New England Journal of Medicine</em> in May 2025, are deliberately modest. Over the seven weeks after treatment KJ could eat more protein, and his dose of nitrogen scavenger medication was eventually halved. He caught three viral infections in that window, the kind of illness that had previously tipped him into an ammonia crisis, and came through all three without one. His weight moved from the 9th percentile to the 26th. There were no serious adverse events.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <p>Read the limitations and the picture gets more honest. Nobody knows how much of his liver was corrected, because a biopsy on an infant that size was judged too dangerous. Seven weeks is not a follow-up period. Whether any editing reached his germ cells could not be assessed. What the team demonstrated is not a cure but a workflow, and they are careful about the difference.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+
+                <h2>From one child to a platform</h2>
+
+                <p>This matters beyond one family because corrective editing is modular. The nanoparticle is the same, the messenger RNA encoding the editor is the same, and only the guide changes from patient to patient. Base and prime editing between them could in principle address the great majority of the single-letter mutations that cause genetic disease.<sup class="cite"><a href="#ref-1">1</a></sup> The obstacle has never really been the chemistry. It is that no regulatory system was built to approve a drug with one customer.<sup class="cite"><a href="#ref-2">2</a></sup></p>
+
+                <p>That changed this year. In February 2026 the US Food and Drug Administration published draft guidance on what it calls a plausible mechanism framework, which sets out how individualised genetic therapies can be approved when a conventional randomised trial is impossible. Under it, a single application can cover an editor aimed at many different mutations, and a successful result in as few as five to ten patients may support approval of the platform rather than each variant separately.<sup class="cite"><a href="#ref-3">3</a></sup><sup class="cite"><a href="#ref-4">4</a></sup> The Philadelphia group has since described a prime editing approach intended to cover variants across seven different urea cycle genes, written explicitly with that framework in mind.<sup class="cite"><a href="#ref-5">5</a></sup> It is rare to watch a regulator rebuild its evidence standards around one patient's case, and rarer for the patient to be eight months old.</p>
+
+                <h2>Proteins that never existed</h2>
+
+                <p>The second shift is further upstream. In October 2024 the Nobel Prize in Chemistry went half to David Baker for computational protein design and half to Demis Hassabis and John Jumper for predicting protein structure.<sup class="cite"><a href="#ref-6">6</a></sup> The prize recognised a capability that was, at the time, mostly the ability to make things that stick to other things. Designing a protein that does chemistry is harder, because an enzyme must hold several reacting atoms in position to within a fraction of an atom's width, then hold a different arrangement for the next step of the reaction.</p>
+
+                <p>In April 2025 Baker's group reported that they had done it from scratch. Using a generative model called RFdiffusion to build protein backbones around a minimal description of an active site, and a separate method to check that the site stayed properly arranged at every step of the reaction, they designed serine hydrolases, enzymes that cut ester bonds through a multi-step mechanism. The best ones were efficient catalysts, far more so than anything previously designed for this reaction. Their crystal structures matched the computed designs to within an angstrom, about the width of a single atom, and they adopted five folds that do not occur among natural enzymes of this family.<sup class="cite"><a href="#ref-7">7</a></sup> That last point is the one I find hard to get over. Evolution has been making these enzymes for billions of years and never tried those shapes.</p>
+
+                <p>Then antibodies, which bind through floppy loops that had resisted design, so until recently they were found rather than made, through immunisation or library screening. In November 2025 the same institute reported antibodies designed entirely in the computer against chosen targets, with cryo-electron microscopy confirming that all six binding loops of one design sat where the model said they would. The honest footnote is in the same paper: the initial designs bound only modestly, and reaching the affinity a drug needs still required laboratory evolution afterwards.<sup class="cite"><a href="#ref-8">8</a></sup> Designing a shape is now routine. Designing one good enough to be a medicine is not.</p>
+
+                <p>The clinical test has begun. In January 2026 the first patient was dosed in a phase 3 trial of GB-0895, an antibody against the airway protein TSLP, engineered on a generative design platform and given twice a year rather than monthly.<sup class="cite"><a href="#ref-9">9</a></sup> It targets a protein already validated by an approved drug, which makes it a modest first case rather than a vindication. But it is the first product of this field to reach the stage where the question is whether it helps people.</p>
+
+                <h2>A cell you can list the parts of</h2>
+
+                <p>The third shift is the field's oldest ambition, and the one I would have bet against. There have been two routes to building a cell. The top-down route takes a living one and strips or rewrites it. That gave us JCVI-syn3.0 in 2016, a bacterium cut back to 473 genes, smaller than any genome that replicates on its own in nature, and still containing 149 genes whose function nobody could name.<sup class="cite"><a href="#ref-10">10</a></sup> It also gave us the synthetic yeast project, which in January 2025 finished the last of all sixteen chromosomes of baker's yeast in redesigned form.<sup class="cite"><a href="#ref-11">11</a></sup> That headline needs a caveat that rarely travels with it. The sixteen chromosomes live in sixteen separate strains, and combining them into one cell is the remaining task. As of a review published this year, about a third of the genome has been brought together in a single yeast.<sup class="cite"><a href="#ref-12">12</a></sup></p>
+
+                <p>The bottom-up route starts with purified chemicals and tries to assemble something that behaves like a cell. In July 2026 a group at the University of Minnesota led by Katarzyna Adamala and Aaron Engelhart reported the furthest anyone has got: a fatty envelope holding a chemically defined protein-making system and a 90,000-letter genome on seven plasmids, encoding transcription, translation, growth, replication and division. It takes up material from feeder vesicles through a pore it makes itself, copies its DNA, grows and divides, through five generations. Given a stronger promoter, one population outcompeted the other under limited resources.<sup class="cite"><a href="#ref-13">13</a></sup></p>
+
+                <p>The authors are blunt about what it is not. Their cells cannot make ribosomes, so the machinery of protein synthesis must be imported rather than regenerated, and metabolism is minimal. Division mostly needed mechanical help. After five generations only about 30 percent of cells had inherited the complete genome, because nothing divides the plasmids up properly. The winning mutation was installed by the experimenters rather than arising on its own, so this is selection but not yet evolution. Their own summary is that the cell is not as capable or complex as a living minimal cell.<sup class="cite"><a href="#ref-13">13</a></sup> A ten-year roadmap published by a consortium of Asian laboratories a month earlier puts genome-encoded ribosome regeneration, the step that would make such a cell self-sufficient, in its second five years.<sup class="cite"><a href="#ref-14">14</a></sup></p>
+
+                <h2>The screens</h2>
+
+                <p>The part of 2026 I think is the real story is not a capability at all. It is the discovery that the capabilities arrived before the safeguards. To make a protein you generally order its DNA from a commercial supplier, and those suppliers screen incoming orders against databases of known toxins and pathogens. That screening is the main chokepoint between a sequence and a physical sample. In late 2023, while preparing a case study for a workshop, a team led by Eric Horvitz at Microsoft realised that openly available design tools could rewrite a dangerous protein into many variants a screen would not recognise but that were predicted to keep working. They generated more than 75,000 such variants across 72 proteins of concern and ran them through the software the industry actually uses. Many were not flagged.<sup class="cite"><a href="#ref-15">15</a></sup><sup class="cite"><a href="#ref-16">16</a></sup></p>
+
+                <p>What happened next is the part worth dwelling on. Nothing was synthesised. The group borrowed the disclosure norms of computer security: they kept the finding confidential, had a third-party biosecurity organisation decide who needed to know, worked with the screening companies for months to build and distribute patches, and published only afterwards, in <em>Science</em> in October 2025, with the proteins' identities withheld. Detection improved substantially. A small fraction of variants still gets through, and the authors do not pretend otherwise.<sup class="cite"><a href="#ref-15">15</a></sup><sup class="cite"><a href="#ref-16">16</a></sup> A biosecurity official described it as the first zero-day in AI and biology, borrowing the term for a flaw that defenders learn about only when someone finds it.<sup class="cite"><a href="#ref-16">16</a></sup></p>
+
+                <p>The other governance story of the period concerns something nobody has built. In December 2024, dozens of scientists published a warning in <em>Science</em>, with a 300-page technical report behind it, about mirror life: organisms whose proteins and nucleic acids are the mirror images of ours. Because immune recognition depends on molecular handedness, their analysis concluded that mirror bacteria could evade many of the immune defences of humans, animals and plants, and spread through the environment. The authors' judgement was that mirror bacteria are probably at least a decade away, that the risks outweigh any foreseeable benefit, and that they should not be created.<sup class="cite"><a href="#ref-17">17</a></sup><sup class="cite"><a href="#ref-18">18</a></sup> Some of the signatories had previously held building mirror life as an ambition.</p>
+
+                <p>That warning has done unusual things for a scientific paper. In June 2025 researchers met at the Institut Pasteur in Paris, where Pasteur first recognised that life's molecules are handed, and agreed that mirror organisms should not be created and that governance should be built around the technical milestones leading up to them.<sup class="cite"><a href="#ref-19">19</a></sup> In March 2026 the United Nations Secretary-General's Scientific Advisory Board called for a dedicated global forum, noting that broad scientific agreement exists but no process yet exists to turn it into governance.<sup class="cite"><a href="#ref-20">20</a></sup> The first author of that warning, Katarzyna Adamala, is the same person whose laboratory published the synthetic cell four months ago. I do not think that is a contradiction. It looks to me like the clearest sign in the field that the people closest to the bench have the best sense of which doors should stay shut.</p>
+
+                <h2>What it adds up to</h2>
+
+                <p>Put the four together and the pattern is consistent. In each case the thing that was supposed to be impossible has been done once, carefully, in a form too fragile to deploy. One child has a drug with his initials in its name and no biopsy to say how well it worked. Enzymes exist in folds evolution never found, and antibodies can be aimed at a chosen target, though not yet at a useful affinity without help. A cell assembled from a parts list runs five generations and cannot build its own ribosomes. The screen meant to catch misuse was patched only after somebody checked whether it worked.</p>
+
+                <p>The field spent two decades promising that biology would become engineering. What 2026 shows is the awkward middle of that transition, where the demonstrations are real, the margins are thin, and the governance is being written by the same small community producing the capabilities. What I keep returning to is that KJ Muldoon will grow up in a world where a medicine can be built for one person in six months. Whether that becomes ordinary depends less on the editing chemistry, which largely works, than on the duller questions of regulation, manufacture and who can afford it. Those are the ones I would watch next.</p>
+            </div>
+
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">Musunuru K, Grandinette SA, Wang X, et al. Patient-specific in vivo gene editing to treat a rare genetic disease. <em>New England Journal of Medicine</em>. 2025;392(22):2235–2243. <a href="https://doi.org/10.1056/NEJMoa2504747" target="_blank">doi:10.1056/NEJMoa2504747</a></li>
+                    <li id="ref-2">Ahrens-Nicklas RC, Musunuru K. How to create personalized gene editing platforms: next steps toward interventional genetics. <em>American Journal of Human Genetics</em>. 2025;112(12):2826–2829. <a href="https://doi.org/10.1016/j.ajhg.2025.10.006" target="_blank">doi:10.1016/j.ajhg.2025.10.006</a></li>
+                    <li id="ref-3">US Food and Drug Administration. Considerations for the use of the plausible mechanism framework to develop individualized therapies that target specific genetic conditions with known biological cause: draft guidance for industry. <em>Federal Register</em>. 2026;91:9283. <a href="https://www.federalregister.gov/documents/2026/02/25/2026-03713/considerations-for-the-use-of-the-plausible-mechanism-framework-to-develop-individualized-therapies" target="_blank">federalregister.gov</a></li>
+                    <li id="ref-4">Children's Hospital of Philadelphia. CHOP marks one-year anniversary of world's first personalized CRISPR gene therapy for child with rare genetic disease. Press release, 25 February 2026. <a href="https://www.chop.edu/news/childrens-hospital-philadelphia-marks-one-year-anniversary-worlds-first-personalized-crispr" target="_blank">chop.edu</a></li>
+                    <li id="ref-5">Implications of the FDA's new plausible mechanism framework for the development of a personalized in vivo prime editing platform. <em>American Journal of Human Genetics</em>. Published online 31 March 2026. <a href="https://www.cell.com/ajhg/fulltext/S0002-9297(26)00148-5" target="_blank">cell.com/ajhg</a></li>
+                    <li id="ref-6">The Royal Swedish Academy of Sciences. The Nobel Prize in Chemistry 2024: press release. 9 October 2024. <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank">nobelprize.org</a></li>
+                    <li id="ref-7">Lauko A, Pellock SJ, Sumida KH, et al. Computational design of serine hydrolases. <em>Science</em>. 2025;388(6744):eadu2454. <a href="https://doi.org/10.1126/science.adu2454" target="_blank">doi:10.1126/science.adu2454</a></li>
+                    <li id="ref-8">Bennett NR, Watson JL, Ragotte RJ, et al. Atomically accurate de novo design of antibodies with RFdiffusion. <em>Nature</em>. 2026;649(8095):183–193. <a href="https://doi.org/10.1038/s41586-025-09721-5" target="_blank">doi:10.1038/s41586-025-09721-5</a></li>
+                    <li id="ref-9">Generate Biomedicines. Registration statement on Form S-1. US Securities and Exchange Commission, 4 February 2026. <a href="https://www.sec.gov/Archives/edgar/data/2100782/000119312526037799/ck0002100782-20260204.htm" target="_blank">sec.gov</a></li>
+                    <li id="ref-10">Hutchison CA 3rd, Chuang RY, Noskov VN, et al. Design and synthesis of a minimal bacterial genome. <em>Science</em>. 2016;351(6280):aad6253. <a href="https://doi.org/10.1126/science.aad6253" target="_blank">doi:10.1126/science.aad6253</a></li>
+                    <li id="ref-11">Goold HD, Kroukamp H, Erpf PE, et al. Construction and iterative redesign of synXVI a 903 kb synthetic <em>Saccharomyces cerevisiae</em> chromosome. <em>Nature Communications</em>. 2025;16(1):841. <a href="https://doi.org/10.1038/s41467-024-55318-3" target="_blank">doi:10.1038/s41467-024-55318-3</a></li>
+                    <li id="ref-12">One yeast, sixteen synthetic chromosomes, infinite possibilities. <em>Yeast</em>. 2026;43:143–158. <a href="https://doi.org/10.1002/yea.70026" target="_blank">doi:10.1002/yea.70026</a></li>
+                    <li id="ref-13">Gaut NJ, Deich C, Cash B, Hoog T, Engelhart AE, Adamala KP. A chemically defined synthetic cell capable of growth and replication. <em>bioRxiv</em>. Preprint posted 1 July 2026. <a href="https://doi.org/10.64898/2026.07.01.735724" target="_blank">doi:10.64898/2026.07.01.735724</a></li>
+                    <li id="ref-14">SynCell Asia Initiative. Ten-year roadmap for building synthetic cells. <em>Nature Biotechnology</em>, published 26 May 2026. Summarised by the Chinese Academy of Sciences, 28 May 2026. <a href="https://english.cas.cn/newsroom/research-news/202605/t20260528_1159994.shtml" target="_blank">english.cas.cn</a></li>
+                    <li id="ref-15">Wittmann BJ, Alexanian T, Bartling C, et al. Strengthening nucleic acid biosecurity screening against generative protein design tools. <em>Science</em>. 2025;390(6768):82–87. <a href="https://doi.org/10.1126/science.adu8578" target="_blank">doi:10.1126/science.adu8578</a></li>
+                    <li id="ref-16">Regalado A. Microsoft says AI can create "zero day" threats in biology. <em>MIT Technology Review</em>, 2 October 2025. <a href="https://www.technologyreview.com/2025/10/02/1124767/microsoft-says-ai-can-create-zero-day-threats-in-biology/" target="_blank">technologyreview.com</a></li>
+                    <li id="ref-17">Adamala KP, Agashe D, Belkaid Y, et al. Confronting risks of mirror life. <em>Science</em>. 2024;386(6728):1351–1353. <a href="https://doi.org/10.1126/science.ads9158" target="_blank">doi:10.1126/science.ads9158</a></li>
+                    <li id="ref-18">Adamala KP, Agashe D, Binder DJ, et al. Technical report on mirror bacteria: feasibility and risks. Stanford Digital Repository; 2024. <a href="https://doi.org/10.25740/cv716pj4036" target="_blank">doi:10.25740/cv716pj4036</a></li>
+                    <li id="ref-19">Paris Conference on Risks from Mirror Life. Meeting outcomes, Institut Pasteur, 12–13 June 2025. <a href="https://www.parismirrorlife.org/" target="_blank">parismirrorlife.org</a></li>
+                    <li id="ref-20">United Nations Secretary-General's Scientific Advisory Board. Mirror life: brief of the Scientific Advisory Board. March 2026. <a href="https://www.un.org/scientific-advisory-board/sites/default/files/2026-03/Mirror_Life_Brief_English-18.pdf" target="_blank">un.org</a></li>
+                </ol>
+            </section>
+
+            <a href="../index.html#writing" class="back-link">← Back to Writing</a>
+        </article>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Zeid Hamadeh</p>
+        </div>
+    </footer>
+</body>
+</html>
