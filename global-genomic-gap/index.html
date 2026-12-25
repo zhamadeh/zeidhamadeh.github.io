@@ -259,51 +259,142 @@
         </div>
     </nav>
 
+    <style>
+        .figure video { width: 100%; height: auto; border-radius: 4px; display: block; }
+        .figure figcaption { text-align: left; line-height: 1.55; }
+        :root[data-theme="dark"] .theme-light, :root:not([data-theme="dark"]) .theme-dark { display: none !important; }
+        :root[data-theme="dark"] .figure img.themed { filter: none; }
+        /* Talk: a compact card that opens into a full-width player when clicked */
+        .talk { display: flex; align-items: center; gap: 1.1rem; margin: 0 0 3rem; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary, #efece5); }
+        .talk-thumb { position: relative; flex: 0 0 200px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; }
+        .talk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+        .talk-thumb:hover img { transform: scale(1.04); }
+        .talk-thumb .play { position: absolute; left: 50%; top: 50%; width: 42px; height: 30px; transform: translate(-50%, -50%); border-radius: 8px; background: rgba(15, 15, 15, 0.8); transition: background 0.2s ease; }
+        .talk-thumb .play::after { content: ""; position: absolute; left: 17px; top: 9px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
+        .talk-thumb:hover .play { background: #e62117; }
+        .talk-info { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+        .talk-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); }
+        .talk-title { color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 1rem; line-height: 1.35; }
+        .talk-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .talk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; margin-top: 0.2rem; font-size: 0.8125rem; color: var(--text-tertiary); }
+        .talk.playing { display: block; padding: 0; border: 0; background: none; }
+        .talk-embed { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
+        .talk-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        @media (max-width: 560px) {
+            .talk { flex-direction: column; align-items: stretch; }
+            .talk-thumb { flex-basis: auto; }
+        }
+
+        /* Key lines, set large */
+        .article-content p.pull { position: relative; margin: 2.75rem 0; padding-top: 1.1rem; font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.1rem); font-weight: 300; line-height: 1.28; letter-spacing: -0.02em; color: var(--text-primary); text-wrap: balance; }
+        .article-content p.pull::before { content: ""; position: absolute; top: 0; left: 0; width: 2.5rem; height: 3px; border-radius: 2px; background: #e62b1e; }
+        .article-content p.pull-end { margin-top: 2rem; }
+        .motion .article-content p.pull[data-reveal]::before { transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s; }
+        .motion .article-content p.pull[data-reveal].in::before { transform: scaleX(1); }
+
+        /* Replay / play button on animations */
+        .figure { position: relative; }
+        .anim-btn { position: absolute; top: 0.6rem; right: 0.6rem; display: none; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text-secondary); font: 500 0.75rem/1 inherit; font-family: inherit; cursor: pointer; }
+        .anim-btn:hover { color: var(--text-primary); }
+        .anim-btn.show { display: inline-flex; }
+        .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font-weight: 500; font-size: 0.8125rem; }
+        .badge svg { width: 13px; height: 13px; color: #e62b1e; }
+    </style>
     <div class="container">
         <article>
             <div class="article-meta">Genomics · Global Health · TEDxUBC 2025</div>
             <h1>The Global Genomic Gap</h1>
-            <p class="article-subtitle">Precision medicine was built on a narrow slice of humanity. Here is what that costs, and how it is changing.</p>
+            <p class="article-subtitle">The genomes medicine has ignored are the most valuable ones we have.</p>
 
             <div class="article-content">
-                <p><em>Adapted from my TEDxUBC talk, May 2025.</em></p>
+                <div class="talk">
+                    <a class="talk-thumb" href="https://www.youtube.com/watch?v=EbKVaDqLWXI" target="_blank" rel="noopener" data-yt="EbKVaDqLWXI" aria-label="Play the talk on YouTube">
+                        <img src="https://i.ytimg.com/vi/EbKVaDqLWXI/hqdefault.jpg" alt="" loading="eager">
+                        <span class="play" aria-hidden="true"></span>
+                    </a>
+                    <div class="talk-info">
+                        <span class="talk-kicker">Watch the talk</span>
+                        <a class="talk-title" href="https://www.youtube.com/watch?v=EbKVaDqLWXI" target="_blank" rel="noopener" data-yt="EbKVaDqLWXI">How personalized medicine research leaves most people behind</a>
+                        <div class="talk-meta">
+                            <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>TED Editor's Pick</span>
+                            <span>TEDxUBC Salon · May 2025 · 14 min</span>
+                        </div>
+                    </div>
+                </div>
 
-                <p>Before medical school, I worked as a genome analyst at Vancouver General Hospital. My job was to read the DNA of cancer patients and decide which mutations mattered: which ones explained the cancer, and which ones might point to a treatment.</p>
+                <p>In May 2025 I stood on the TEDxUBC stage and told a room of strangers about a report I couldn't finish.</p>
 
-                <p>One day a sample came in from a woman of East African descent. We ran every test we had and found her mutations. Then we tried to interpret them, and the databases we relied on had almost nothing to say. They had been built mostly from people of European ancestry, and her variants were rare or absent in them.</p>
+                <p>Before medical school, I worked as a genome analyst at Vancouver General Hospital. My job was to read the DNA of cancer patients and decide which mutations mattered: which ones explained the cancer, and which ones might point to a treatment. One day a sample came in from a woman of East African descent. The sequencing worked. We found her mutations easily. Then we tried to interpret them, and the databases we relied on had almost nothing to say. They had been built mostly from people of European ancestry, and her variants were rare or absent in them.</p>
 
-                <p>The report went back to her oncologist with those mutations labelled "variants of uncertain significance." That label didn't mean they were unimportant. It meant nobody had collected enough data from people like her to know.</p>
+                <p>The report went back to her oncologist with those mutations labelled "variants of uncertain significance."</p>
 
-                <p>I have thought about that report a lot since. Nothing went wrong in the lab. The sequencing worked. What failed was the reference library behind it.</p>
+                <p class="pull">That label didn't mean they were unimportant. It meant nobody had collected enough data from people like her to know.</p>
 
-                <h2>A map drawn from one continent</h2>
+                <p>When I gave the talk, I described this as a fairness problem. I still think it is one. But going back to the data for this essay changed how I see it. The genomes we have left out are not just missing. They are the richest source of information about human biology that we have, and leaving them out makes medicine worse for everyone.</p>
 
-                <p>Most of what we know about how genetic variants affect disease comes from genome-wide association studies, which compare the DNA of large numbers of people with and without a condition. As of 2021, about 86 percent of the participants in those studies were of European descent, up from 81 percent in 2016. People of African ancestry made up about 1.1 percent and people of South Asian ancestry about 0.8 percent, despite being a large share of the world's population.<sup class="cite"><a href="#ref-1">1</a></sup></p>
+                <h2>Why her report was blank</h2>
+
+                <p>Most of what we know about how genetic variants affect disease comes from genome-wide association studies, which compare the DNA of large numbers of people with and without a condition. The NHGRI-EBI GWAS Catalog records who took part in every published study.<sup class="cite"><a href="#ref-1">1</a></sup> I downloaded its October 2026 release and counted. Across about 820 million participant records, roughly 80 percent are of European ancestry. Fewer than 2 in 100 are of African ancestry. People in Europe and North America make up about 14 percent of the world.</p>
 
                 <figure class="figure">
-                    <img src="../image/global_genomic_gap.png" alt="Individuals in GWAS by population over time, with present-day population bar" />
-                    <figcaption>Participants in genome-wide association studies by ancestry over time (stacked area), compared with share of the world's population (right bar). From Fatumo et al., 2022.<sup class="cite"><a href="#ref-1">1</a></sup></figcaption>
+                    <video class="anim theme-light" muted playsinline preload="metadata" poster="../media/genomic-gap/world-as-research-sees-it-light-poster.jpg" aria-label="Animation: 1,000 dots placed where the world's people live fly to where genetics research participants were recruited. Europe and North America go from 137 dots to 918; the United Kingdom alone ends with 445.">
+                        <source src="../media/genomic-gap/world-as-research-sees-it-light.mp4" type="video/mp4">
+                    </video>
+                    <video class="anim theme-dark" muted playsinline preload="metadata" poster="../media/genomic-gap/world-as-research-sees-it-dark-poster.jpg" aria-label="Animation: 1,000 dots placed where the world's people live fly to where genetics research participants were recruited. Europe and North America go from 137 dots to 918; the United Kingdom alone ends with 445.">
+                        <source src="../media/genomic-gap/world-as-research-sees-it-dark.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>If the world were 1,000 people, then the same 1,000 as genetics research sees them. Each dot moves from where people live to where study participants were recruited. My analysis of the GWAS Catalog (October 2026) and UN World Population Prospects 2024.<sup class="cite"><a href="#ref-1">1</a></sup> A person in a biobank is counted each time a study uses them, which is part of why the UK looms so large.</figcaption>
                 </figure>
 
-                <p>Imagine drawing a world map using only roads surveyed in Europe, then handing it to someone in Lagos or Lima. Some of it would be right. A lot of it would be confidently wrong, and the person holding it would have no way to tell which parts.</p>
+                <p>That is a modest improvement on 2021, when Segun Fatumo and colleagues put the European share at 86 percent.<sup class="cite"><a href="#ref-2">2</a></sup> Some of the change is real, and some is because more studies now list their participants as mixed or unreported. Either way, the picture is the same. When a variant has only ever been seen in a handful of people, nobody can say what it does, and a report comes back blank.</p>
 
-                <p>Genetic tools work the same way. A polygenic risk score adds up thousands of small genetic effects to estimate someone's risk of a disease like heart attack or type 2 diabetes. In 2019, Alicia Martin and colleagues showed that the scores available at the time were several times more accurate in people of European ancestry than in anyone else.<sup class="cite"><a href="#ref-2">2</a></sup> Use one of those scores in a clinic and it will work best for the patients who were already best served.</p>
+                <h2>The genomes we skipped are the richest ones</h2>
 
-                <h2>What gets found when you look</h2>
+                <p>Here is the part I didn't understand until I worked through the data myself.</p>
 
-                <p>The gap is not only about accuracy. It is about which questions get asked at all.</p>
+                <p class="pull">The genomes we have skipped aren't just different from the reference. They're richer.</p>
 
-                <p>Podoconiosis is a disabling swelling of the legs that affects people who walk barefoot for years on irritant red-clay soil formed from volcanic rock. It is common in parts of highland Ethiopia. Only some exposed people develop it, and it clusters in families, with an estimated heritability of 63 percent. In 2012, a team led by the Ethiopian geneticist Fasil Tekola Ayele ran a genome-wide study of podoconiosis in Ethiopian families and found that variants in the HLA class II region, which shapes how the immune system presents antigens, raise the risk. That finding suggested the disease may be driven by an inflammatory immune response to the soil.<sup class="cite"><a href="#ref-3">3</a></sup> Nobody would have found that by studying people in Europe, because people in Europe don't get podoconiosis.</p>
+                <p>Humans lived in Africa for a long time before some of them left, and the groups that left carried only part of that diversity with them.<sup class="cite"><a href="#ref-3">3</a></sup> You can see it in a single chromosome. In the 1000 Genomes Project, which sequenced 2,504 people from 26 populations,<sup class="cite"><a href="#ref-4">4</a></sup> a typical person of African ancestry carries about a third more variable sites on chromosome 22 than someone whose ancestry is from elsewhere. And of the variants found in the African samples, 68 percent appear in none of the European ones.</p>
 
-                <p>The same thing happened in kidney disease. Variants in a gene called <em>APOL1</em> were already known to raise the risk of kidney failure in Black Americans, and the standard view was that you needed two copies to be at risk. In 2025, the H3Africa Kidney Disease Research Network reported on 8,355 people in Ghana and Nigeria. Nearly 30 percent carried two risk copies. But people with just one copy also had higher odds of chronic kidney disease, by about 18 percent.<sup class="cite"><a href="#ref-4">4</a></sup> Studying the population where these variants are most common changed what we thought we knew about them.</p>
+                <figure class="figure">
+                    <img class="themed theme-light" src="../media/genomic-gap/diversity-by-population-light.png" alt="Bar chart of average heterozygous sites on chromosome 22 per person in 26 populations. African populations average about 39,500; South Asian and European about 30,000 to 31,000; East Asian about 27,500." loading="lazy">
+                    <img class="themed theme-dark" src="../media/genomic-gap/diversity-by-population-dark.png" alt="Bar chart of average heterozygous sites on chromosome 22 per person in 26 populations. African populations average about 39,500; South Asian and European about 30,000 to 31,000; East Asian about 27,500." loading="lazy">
+                    <figcaption>Genetic variation per person, by population. My analysis of 1000 Genomes Project phase 3 data, chromosome 22.<sup class="cite"><a href="#ref-4">4</a></sup> Admixed populations, such as African Caribbean or Puerto Rican, carry ancestry from several continents.</figcaption>
+                </figure>
 
-                <h2>Race is the wrong label</h2>
+                <p>So every African genome left out of research isn't a small gap in the map. It is a whole region we haven't drawn. And when researchers do draw it, they find things nobody else could have found.</p>
 
-                <p>It is tempting to think the fix is simply to sequence more people in each racial group. But race is a poor guide to genetics.</p>
+                <p>Podoconiosis is a disabling swelling of the legs that affects people who walk barefoot for years on irritant red-clay soil formed from volcanic rock. It is common in parts of highland Ethiopia. Only some exposed people develop it, and it clusters in families, with an estimated heritability of 63 percent. In 2012, a team led by the Ethiopian geneticist Fasil Tekola Ayele ran a genome-wide study in Ethiopian families and found that variants in the HLA class II region, which shapes how the immune system presents antigens, raise the risk.<sup class="cite"><a href="#ref-5">5</a></sup> That pointed to an inflammatory immune response to the soil.</p>
 
-                <p>In 2002, Noah Rosenberg and colleagues analysed genetic markers in 1,056 people from 52 populations around the world. Differences between individuals within the same population accounted for 93 to 95 percent of human genetic variation. Differences between major continental groups accounted for only 3 to 5 percent.<sup class="cite"><a href="#ref-5">5</a></sup> Genetic ancestry is real and tracks geography, but the boxes we tick on forms, like Black, White or Asian, carve it up badly.</p>
+                <p class="pull">Nobody would have found it by studying people in Europe, because people in Europe don't get podoconiosis.</p>
 
-                <p>Africa is the clearest example. Humans have lived there longest, and the people who left to populate the rest of the world carried only part of that diversity with them. As a result, African populations hold more genetic diversity than any other.<sup class="cite"><a href="#ref-1">1</a></sup><sup class="cite"><a href="#ref-6">6</a></sup> Treating "African" as one category throws away exactly the variation that makes those genomes so informative.</p>
+                <p>The same thing happened with kidney disease. Variants in a gene called <em>APOL1</em> were already known to raise the risk of kidney failure in Black Americans, and the standard view was that you needed two copies to be at risk. In 2025, the H3Africa Kidney Disease Research Network reported on 8,355 people in Ghana and Nigeria. Nearly 30 percent carried two risk copies. But people with only one copy also had higher odds of chronic kidney disease, by about 18 percent.<sup class="cite"><a href="#ref-6">6</a></sup> Studying the population where these variants are most common changed what we thought we knew about them.</p>
+
+                <h2>The boxes are wrong</h2>
+
+                <p>It is tempting to think the fix is to sequence more people in each racial group. But race is a poor guide to genetics.</p>
+
+                <p>In 2002, Noah Rosenberg and colleagues analysed 1,056 people from 52 populations. Differences between individuals within the same population accounted for 93 to 95 percent of human genetic variation. Differences between major continental groups accounted for only 3 to 5 percent.<sup class="cite"><a href="#ref-7">7</a></sup> When I ran the same kind of calculation on the 1000 Genomes data, I got a similar answer: about 90 percent of variation lies within populations. Genetic ancestry is real and tracks geography, but it is a continuum. The boxes we tick on forms carve it up badly.</p>
+
+                <figure class="figure">
+                    <video class="anim theme-light" muted playsinline preload="metadata" poster="../media/genomic-gap/boxes-to-continuum-light-poster.jpg" aria-label="Animation: 2,504 people start sorted into five labelled boxes, then move to their positions on the first two principal components of their genomes, forming overlapping clouds and long bridges between groups.">
+                        <source src="../media/genomic-gap/boxes-to-continuum-light.mp4" type="video/mp4">
+                    </video>
+                    <video class="anim theme-dark" muted playsinline preload="metadata" poster="../media/genomic-gap/boxes-to-continuum-dark-poster.jpg" aria-label="Animation: 2,504 people start sorted into five labelled boxes, then move to their positions on the first two principal components of their genomes, forming overlapping clouds and long bridges between groups.">
+                        <source src="../media/genomic-gap/boxes-to-continuum-dark.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>The 2,504 people of the 1000 Genomes Project, first sorted into the project's five continental labels, then placed by how their genomes actually relate. Each dot is one person. My principal component analysis of chromosome 22.<sup class="cite"><a href="#ref-4">4</a></sup></figcaption>
+                </figure>
+
+                <p>The continuum matters in the clinic. A polygenic risk score adds up thousands of small genetic effects to estimate someone's risk of a disease like heart attack or type 2 diabetes. Alicia Martin and colleagues showed in 2019 that the scores available then were several times more accurate in people of European ancestry than in anyone else.<sup class="cite"><a href="#ref-8">8</a></sup> Florian Privé and colleagues later trained scores for 245 traits in UK Biobank and tested them on participants whose ancestry traced to other places. Accuracy fell smoothly with genetic distance from the British training group: to 59 percent of the UK level in people of Indian ancestry, and to 16 percent in people of Nigerian ancestry.<sup class="cite"><a href="#ref-9">9</a></sup> A 2023 study found the same decline person by person, even among people labelled with a single ancestry.<sup class="cite"><a href="#ref-10">10</a></sup></p>
+
+                <figure class="figure">
+                    <img class="themed theme-light" src="../media/genomic-gap/risk-score-accuracy-light.png" alt="Bar chart of median polygenic score accuracy relative to UK participants: Poland 92 percent, Italy 85, Iran 69, India 59, China 45, Caribbean 21, Nigeria 16." loading="lazy">
+                    <img class="themed theme-dark" src="../media/genomic-gap/risk-score-accuracy-dark.png" alt="Bar chart of median polygenic score accuracy relative to UK participants: Poland 92 percent, Italy 85, Iran 69, India 59, China 45, Caribbean 21, Nigeria 16." loading="lazy">
+                    <figcaption>Median accuracy of 241 polygenic scores trained in UK Biobank, relative to UK participants of European ancestry. Data from Privé et al., 2022, via the PGS Catalog.<sup class="cite"><a href="#ref-9">9</a></sup></figcaption>
+                </figure>
+
+                <p>Using race as a stand-in for biology has done real harm. For years, the standard equation doctors used to estimate kidney function from a blood test included an adjustment for Black race, which could make kidney disease look less advanced than it was. The adjustment rested on a group-level assumption, usually about muscle mass, applied to individual patients. In 2021, researchers published new equations that drop race entirely.<sup class="cite"><a href="#ref-11">11</a></sup> The kidney risk that really does differ between people, in genes like <em>APOL1</em>, can be measured in the individual instead of guessed from a box on a form.</p>
 
                 <div class="box">
                     <strong>Four words that get confused</strong><br><br>
@@ -313,37 +404,72 @@
                     <p><strong>Nationality:</strong> a legal identity, describing citizenship of a country.</p>
                 </div>
 
-                <h2>A new reference</h2>
+                <h2>Diverse data helps everyone</h2>
 
-                <p>There is a deeper problem underneath the databases. Every human genome sequenced today is compared against a reference genome, and for two decades that reference was a patchwork stitched together from a small number of anonymous donors.<sup class="cite"><a href="#ref-7">7</a></sup> Wherever someone's DNA differed substantially from that patchwork, the analysis tools struggled.</p>
+                <p>This is the finding that changed my mind about how to tell this story.</p>
 
-                <p>That has started to change. In 2022 the Telomere-to-Telomere consortium, co-led by Karen Miga, whom I was lucky enough to meet, published the first gapless sequence of a human genome, filling the roughly 8 percent the old reference was missing.<sup class="cite"><a href="#ref-8">8</a></sup> In 2023, the Human Pangenome Reference Consortium released a draft pangenome built from 47 complete genomes from genetically diverse people. Instead of one linear sequence, it stores many versions of each region side by side. Analysing short-read data against it cut small-variant errors by 34 percent and roughly doubled the number of structural variants found in each genome.<sup class="cite"><a href="#ref-9">9</a></sup></p>
+                <p>In 2018, a widely used polygenic score for coronary artery disease was built mostly from European data. When it was tested across ancestries, it worked reasonably well in people of European, South Asian and East Asian ancestry, and noticeably worse in people of African ancestry.<sup class="cite"><a href="#ref-12">12</a></sup> In 2023, Aniruddh Patel and colleagues built a new score, GPS-Mult, from genetic studies of coronary disease in five ancestries, involving more than 269,000 cases. It was a stronger predictor in every ancestry group they tested, including Europeans.<sup class="cite"><a href="#ref-13">13</a></sup></p>
 
-                <h2>Who is closing the gap</h2>
+                <p class="pull">Adding diverse data didn't cost the majority anything. It made the tool better for them too.</p>
 
-                <p>The most encouraging work is being led by the communities that were left out.</p>
+                <figure class="figure">
+                    <img class="themed theme-light" src="../media/genomic-gap/heart-score-light.png" alt="Dot plot of odds ratio for coronary artery disease per standard deviation of polygenic score. 2018 score versus 2023 multi-ancestry score: European 1.60 to 2.14, East Asian 1.66 to 2.14, South Asian 1.47 to 2.02, African 1.25 to 1.39." loading="lazy">
+                    <img class="themed theme-dark" src="../media/genomic-gap/heart-score-dark.png" alt="Dot plot of odds ratio for coronary artery disease per standard deviation of polygenic score. 2018 score versus 2023 multi-ancestry score: European 1.60 to 2.14, East Asian 1.66 to 2.14, South Asian 1.47 to 2.02, African 1.25 to 1.39." loading="lazy">
+                    <figcaption>How strongly each score tracks heart disease risk, by ancestry. The two scores were evaluated in different studies, so compare the trend, not the decimals. Data from Fahed et al., 2021, and Patel et al., 2023, via the PGS Catalog.<sup class="cite"><a href="#ref-12">12</a></sup><sup class="cite"><a href="#ref-13">13</a></sup></figcaption>
+                </figure>
 
-                <p>H3Africa funded African scientists to run large genomic studies on diseases that matter in their own countries, including the kidney study above. In Pakistan, the PARKH study aims to recruit 30,000 people with psychiatric conditions and 15,000 controls.<sup class="cite"><a href="#ref-1">1</a></sup> In Canada, the Silent Genomes Project is building a genetic variant library with Indigenous communities and under Indigenous governance, so that the people whose DNA is studied decide how it is used.<sup class="cite"><a href="#ref-10">10</a></sup> In the United States, the All of Us Research Program set out to enrol at least a million people. By 2019, more than 80 percent of those who had joined came from groups historically underrepresented in biomedical research.<sup class="cite"><a href="#ref-11">11</a></sup></p>
+                <p>Look at the bottom row, though. The score improved least for people of African ancestry, the group with the most genetic diversity and the least data. The gap is narrowing, but it hasn't closed.</p>
+
+                <h2>A reference that looks like us</h2>
+
+                <p>There is a deeper problem underneath the databases. Every human genome sequenced today is compared against a reference genome, and for two decades that reference was a patchwork stitched together from a small number of anonymous donors, most of it from one person.<sup class="cite"><a href="#ref-14">14</a></sup> Wherever someone's DNA differed substantially from that patchwork, the analysis tools struggled.</p>
+
+                <p>That has started to change. In 2022 the Telomere-to-Telomere consortium, co-led by Karen Miga, whom I was lucky enough to meet, published the first gapless sequence of a human genome, filling the roughly 8 percent the old reference was missing.<sup class="cite"><a href="#ref-15">15</a></sup> The last piece, the Y chromosome, followed in 2023.<sup class="cite"><a href="#ref-16">16</a></sup> But a complete genome from one person is still one person. In 2023 the Human Pangenome Reference Consortium released a draft pangenome built from 47 genetically diverse people. Instead of one linear sequence, it stores many versions of each region side by side. Analysing data against it cut small-variant errors by 34 percent and roughly doubled the number of large structural variants found in each genome.<sup class="cite"><a href="#ref-17">17</a></sup> Its second release now includes 234 people from 27 populations, 70 of them of African ancestry.<sup class="cite"><a href="#ref-18">18</a></sup></p>
+
+                <figure class="figure">
+                    <video class="anim theme-light" muted playsinline preload="metadata" poster="../media/genomic-gap/one-to-pangenome-light-poster.jpg" aria-label="Animation: a single dot representing one linear reference genome multiplies into 234 dots coloured by ancestry: African 70, Americas 44, East Asian 50, South Asian 36, European 30, other 4.">
+                        <source src="../media/genomic-gap/one-to-pangenome-light.mp4" type="video/mp4">
+                    </video>
+                    <video class="anim theme-dark" muted playsinline preload="metadata" poster="../media/genomic-gap/one-to-pangenome-dark-poster.jpg" aria-label="Animation: a single dot representing one linear reference genome multiplies into 234 dots coloured by ancestry: African 70, Americas 44, East Asian 50, South Asian 36, European 30, other 4.">
+                        <source src="../media/genomic-gap/one-to-pangenome-dark.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>From one reference genome to a human pangenome. Human Pangenome Reference Consortium release 2 sample information.<sup class="cite"><a href="#ref-18">18</a></sup></figcaption>
+                </figure>
+
+                <h2>Doing it right</h2>
+
+                <p>The most encouraging work is being led by the communities that were left out. H3Africa funded African scientists to run large genomic studies on diseases that matter in their own countries, including the kidney study above. In Pakistan, the PARKH study aims to recruit 30,000 people with psychiatric conditions and 15,000 controls.<sup class="cite"><a href="#ref-2">2</a></sup> In Canada, the Silent Genomes Project is building a genetic variant library with Indigenous communities and under Indigenous governance, so that the people whose DNA is studied decide how it is used.<sup class="cite"><a href="#ref-19">19</a></sup> In the United States, the All of Us Research Program released 245,388 clinical-grade genomes in 2024. Seventy-seven percent of those participants come from communities historically underrepresented in research, and the data contained more than 275 million genetic variants that had never been reported before.<sup class="cite"><a href="#ref-20">20</a></sup></p>
 
                 <p>None of this is quick, and none of it works without trust. Communities that have been studied without benefit, or without consent, have good reason to be wary. The projects that succeed share leadership, share data on the community's terms, and share whatever comes out of it.</p>
 
-                <p>I think often about the woman whose report came back full of uncertainty. With a bigger, more diverse library, her variants might have been interpretable. Maybe one of them would have pointed to a treatment. Precision medicine can only be as precise as the people it has learned from, and for most of the world we are only now starting to collect the data.</p>
+                <p>I think often about the woman whose report came back full of uncertainty. Her variants weren't strange. They came from the part of the human family that holds the most information, which is exactly the part we had read least. With a library built from people like her, her report might have said something useful.</p>
+
+                <p class="pull pull-end">Precision medicine can only be as precise as the people it has learned from, and the people it has learned least from have the most to teach it.</p>
             </div>
 
             <section class="references">
                 <h2>References</h2>
                 <ol>
-                    <li id="ref-1">Fatumo S, Chikowore T, Choudhury A, Ayub M, Martin AR, Kuchenbaecker K. A roadmap to increase diversity in genomic studies. <em>Nature Medicine</em>. 2022;28(2):243–250. <a href="https://doi.org/10.1038/s41591-021-01672-4" target="_blank">doi:10.1038/s41591-021-01672-4</a></li>
-                    <li id="ref-2">Martin AR, Kanai M, Kamatani Y, Okada Y, Neale BM, Daly MJ. Clinical use of current polygenic risk scores may exacerbate health disparities. <em>Nature Genetics</em>. 2019;51(4):584–591. <a href="https://doi.org/10.1038/s41588-019-0379-x" target="_blank">doi:10.1038/s41588-019-0379-x</a></li>
-                    <li id="ref-3">Tekola Ayele F, Adeyemo A, Finan C, et al. HLA class II locus and susceptibility to podoconiosis. <em>New England Journal of Medicine</em>. 2012;366(13):1200–1208. <a href="https://doi.org/10.1056/NEJMoa1108448" target="_blank">doi:10.1056/NEJMoa1108448</a></li>
-                    <li id="ref-4">Gbadegesin RA, Ulasi I, Ajayi S, et al. APOL1 bi- and monoallelic variants and chronic kidney disease in West Africans. <em>New England Journal of Medicine</em>. 2025;392(3):228–238. <a href="https://doi.org/10.1056/NEJMoa2404211" target="_blank">doi:10.1056/NEJMoa2404211</a></li>
-                    <li id="ref-5">Rosenberg NA, Pritchard JK, Weber JL, et al. Genetic structure of human populations. <em>Science</em>. 2002;298(5602):2381–2385. <a href="https://doi.org/10.1126/science.1078311" target="_blank">doi:10.1126/science.1078311</a></li>
-                    <li id="ref-6">Sirugo G, Williams SM, Tishkoff SA. The missing diversity in human genetic studies. <em>Cell</em>. 2019;177(1):26–31. <a href="https://doi.org/10.1016/j.cell.2019.02.048" target="_blank">doi:10.1016/j.cell.2019.02.048</a></li>
-                    <li id="ref-7">Ballouz S, Dobin A, Gillis JA. Is it time to change the reference genome? <em>Genome Biology</em>. 2019;20(1):159. <a href="https://doi.org/10.1186/s13059-019-1774-4" target="_blank">doi:10.1186/s13059-019-1774-4</a></li>
-                    <li id="ref-8">Nurk S, Koren S, Rhie A, et al. The complete sequence of a human genome. <em>Science</em>. 2022;376(6588):44–53. <a href="https://doi.org/10.1126/science.abj6987" target="_blank">doi:10.1126/science.abj6987</a></li>
-                    <li id="ref-9">Liao WW, Asri M, Ebler J, et al. A draft human pangenome reference. <em>Nature</em>. 2023;617(7960):312–324. <a href="https://doi.org/10.1038/s41586-023-05896-x" target="_blank">doi:10.1038/s41586-023-05896-x</a></li>
-                    <li id="ref-10">Caron NR, Chongo M, Hudson M, et al. Indigenous genomic databases: pragmatic considerations and cultural contexts. <em>Frontiers in Public Health</em>. 2020;8:111. <a href="https://doi.org/10.3389/fpubh.2020.00111" target="_blank">doi:10.3389/fpubh.2020.00111</a></li>
-                    <li id="ref-11">All of Us Research Program Investigators. The "All of Us" Research Program. <em>New England Journal of Medicine</em>. 2019;381(7):668–676. <a href="https://doi.org/10.1056/NEJMsr1809937" target="_blank">doi:10.1056/NEJMsr1809937</a></li>
+                    <li id="ref-1">Cerezo M, Sollis E, Ji Y, et al. The NHGRI-EBI GWAS Catalog: standards for reusability, sustainability and diversity. <em>Nucleic Acids Research</em>. 2025;53(D1):D998–D1005. <a href="https://doi.org/10.1093/nar/gkae1070" target="_blank">doi:10.1093/nar/gkae1070</a>. Ancestry data from the October 2026 release; discovery samples, with each publication counted once per ancestry group (my analysis).</li>
+                    <li id="ref-2">Fatumo S, Chikowore T, Choudhury A, Ayub M, Martin AR, Kuchenbaecker K. A roadmap to increase diversity in genomic studies. <em>Nature Medicine</em>. 2022;28(2):243–250. <a href="https://doi.org/10.1038/s41591-021-01672-4" target="_blank">doi:10.1038/s41591-021-01672-4</a></li>
+                    <li id="ref-3">Sirugo G, Williams SM, Tishkoff SA. The missing diversity in human genetic studies. <em>Cell</em>. 2019;177(1):26–31. <a href="https://doi.org/10.1016/j.cell.2019.02.048" target="_blank">doi:10.1016/j.cell.2019.02.048</a></li>
+                    <li id="ref-4">1000 Genomes Project Consortium. A global reference for human genetic variation. <em>Nature</em>. 2015;526(7571):68–74. <a href="https://doi.org/10.1038/nature15393" target="_blank">doi:10.1038/nature15393</a>. Phase 3 chromosome 22 data; heterozygosity, private-variant and principal component analyses are my own.</li>
+                    <li id="ref-5">Tekola Ayele F, Adeyemo A, Finan C, et al. HLA class II locus and susceptibility to podoconiosis. <em>New England Journal of Medicine</em>. 2012;366(13):1200–1208. <a href="https://doi.org/10.1056/NEJMoa1108448" target="_blank">doi:10.1056/NEJMoa1108448</a></li>
+                    <li id="ref-6">Gbadegesin RA, Ulasi I, Ajayi S, et al. APOL1 bi- and monoallelic variants and chronic kidney disease in West Africans. <em>New England Journal of Medicine</em>. 2025;392(3):228–238. <a href="https://doi.org/10.1056/NEJMoa2404211" target="_blank">doi:10.1056/NEJMoa2404211</a></li>
+                    <li id="ref-7">Rosenberg NA, Pritchard JK, Weber JL, et al. Genetic structure of human populations. <em>Science</em>. 2002;298(5602):2381–2385. <a href="https://doi.org/10.1126/science.1078311" target="_blank">doi:10.1126/science.1078311</a></li>
+                    <li id="ref-8">Martin AR, Kanai M, Kamatani Y, Okada Y, Neale BM, Daly MJ. Clinical use of current polygenic risk scores may exacerbate health disparities. <em>Nature Genetics</em>. 2019;51(4):584–591. <a href="https://doi.org/10.1038/s41588-019-0379-x" target="_blank">doi:10.1038/s41588-019-0379-x</a></li>
+                    <li id="ref-9">Privé F, Aschard H, Carmi S, et al. Portability of 245 polygenic scores when derived from the UK Biobank and applied to 9 ancestry groups from the same cohort. <em>American Journal of Human Genetics</em>. 2022;109(1):12–23. <a href="https://doi.org/10.1016/j.ajhg.2021.11.008" target="_blank">doi:10.1016/j.ajhg.2021.11.008</a></li>
+                    <li id="ref-10">Ding Y, Hou K, Xu Z, et al. Polygenic scoring accuracy varies across the genetic ancestry continuum. <em>Nature</em>. 2023;618(7966):774–781. <a href="https://doi.org/10.1038/s41586-023-06079-4" target="_blank">doi:10.1038/s41586-023-06079-4</a></li>
+                    <li id="ref-11">Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. <em>New England Journal of Medicine</em>. 2021;385(19):1737–1749. <a href="https://doi.org/10.1056/NEJMoa2102953" target="_blank">doi:10.1056/NEJMoa2102953</a></li>
+                    <li id="ref-12">Fahed AC, Aragam KG, Hindy G, et al. Transethnic transferability of a genome-wide polygenic score for coronary artery disease. <em>Circulation: Genomic and Precision Medicine</em>. 2021;14(1):e003092. <a href="https://doi.org/10.1161/CIRCGEN.120.003092" target="_blank">doi:10.1161/CIRCGEN.120.003092</a></li>
+                    <li id="ref-13">Patel AP, Wang M, Ruan Y, et al. A multi-ancestry polygenic risk score improves risk prediction for coronary artery disease. <em>Nature Medicine</em>. 2023;29(7):1793–1803. <a href="https://doi.org/10.1038/s41591-023-02429-x" target="_blank">doi:10.1038/s41591-023-02429-x</a></li>
+                    <li id="ref-14">Ballouz S, Dobin A, Gillis JA. Is it time to change the reference genome? <em>Genome Biology</em>. 2019;20(1):159. <a href="https://doi.org/10.1186/s13059-019-1774-4" target="_blank">doi:10.1186/s13059-019-1774-4</a></li>
+                    <li id="ref-15">Nurk S, Koren S, Rhie A, et al. The complete sequence of a human genome. <em>Science</em>. 2022;376(6588):44–53. <a href="https://doi.org/10.1126/science.abj6987" target="_blank">doi:10.1126/science.abj6987</a></li>
+                    <li id="ref-16">Rhie A, Nurk S, Cechova M, et al. The complete sequence of a human Y chromosome. <em>Nature</em>. 2023;621(7978):344–354. <a href="https://doi.org/10.1038/s41586-023-06457-y" target="_blank">doi:10.1038/s41586-023-06457-y</a></li>
+                    <li id="ref-17">Liao WW, Asri M, Ebler J, et al. A draft human pangenome reference. <em>Nature</em>. 2023;617(7960):312–324. <a href="https://doi.org/10.1038/s41586-023-05896-x" target="_blank">doi:10.1038/s41586-023-05896-x</a></li>
+                    <li id="ref-18">Human Pangenome Reference Consortium. Release 2 sample metadata. <a href="https://humanpangenome.org" target="_blank">humanpangenome.org</a>. Accessed December 2026.</li>
+                    <li id="ref-19">Caron NR, Chongo M, Hudson M, et al. Indigenous genomic databases: pragmatic considerations and cultural contexts. <em>Frontiers in Public Health</em>. 2020;8:111. <a href="https://doi.org/10.3389/fpubh.2020.00111" target="_blank">doi:10.3389/fpubh.2020.00111</a></li>
+                    <li id="ref-20">All of Us Research Program Genomics Investigators. Genomic data in the All of Us Research Program. <em>Nature</em>. 2024;627(8003):340–346. <a href="https://doi.org/10.1038/s41586-023-06957-x" target="_blank">doi:10.1038/s41586-023-06957-x</a></li>
                 </ol>
             </section>
 
@@ -353,8 +479,91 @@
 
     <footer>
         <div class="container">
-            <p>© 2025 Zeid Hamadeh</p>
+            <p>© 2026 Zeid Hamadeh</p>
         </div>
     </footer>
+    <script>
+    // Talk: load the YouTube player only when clicked. Opened from a file, YouTube refuses embeds, so the link opens YouTube instead.
+    document.querySelectorAll('.talk [data-yt]').forEach(a => a.addEventListener('click', e => {
+        if (location.protocol === 'file:') return;
+        e.preventDefault();
+        const card = a.closest('.talk');
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+        f.title = 'How personalized medicine research leaves most people behind';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        const wrap = document.createElement('div');
+        wrap.className = 'talk-embed';
+        wrap.appendChild(f);
+        card.classList.add('playing');
+        card.replaceChildren(wrap);
+    }));
+
+    // Animations: play from the start once at least half is on screen, hold the last frame,
+    // replay when scrolled back to. If the browser blocks autoplay (e.g. Low Power Mode), show a Play button.
+    (function () {
+        const vids = [...document.querySelectorAll('video.anim')];
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+            vids.forEach(v => v.controls = true);   // posters show the final frame
+            return;
+        }
+        const shown = v => v.offsetParent !== null;
+        const onScreen = v => { const r = v.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+
+        // One Play/Replay button per figure
+        const btnFor = new Map();
+        vids.forEach(v => {
+            const fig = v.closest('figure');
+            if (!btnFor.has(fig)) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'anim-btn';
+                b.addEventListener('click', () => { const live = [...fig.querySelectorAll('video.anim')].find(shown); if (live) start(live); });
+                fig.appendChild(b);
+                btnFor.set(fig, b);
+            }
+            v.addEventListener('ended', () => { const b = btnFor.get(fig); b.textContent = '↻ Replay'; b.classList.add('show'); });
+            v.addEventListener('playing', () => btnFor.get(fig).classList.remove('show'));
+        });
+
+        function start(v) {
+            if (!shown(v)) return;
+            v.currentTime = 0;
+            const p = v.play();
+            if (p) p.catch(() => { const b = btnFor.get(v.closest('figure')); b.textContent = '▶ Play'; b.classList.add('show'); });
+        }
+
+        // Before an animation arrives, load it and swap the end-frame poster for its first frame
+        const near = new IntersectionObserver(es => es.forEach(e => {
+            const v = e.target;
+            if (!e.isIntersecting || !shown(v)) return;
+            v.preload = 'auto';
+            if (v.paused && v.currentTime === 0) v.currentTime = 0.01;
+            near.unobserve(v);
+        }), { rootMargin: '800px 0px' });
+
+        // Start once half is visible; reset only after it has fully left the screen
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            const v = e.target;
+            if (e.intersectionRatio >= 0.5) {
+                if (!v.dataset.live) { v.dataset.live = '1'; start(v); }
+            } else if (!e.isIntersecting) {
+                delete v.dataset.live;
+                v.pause();
+            }
+        }), { threshold: [0, 0.5] });
+
+        vids.forEach(v => { near.observe(v); io.observe(v); });
+
+        // Light/dark switch: the newly shown version picks up and plays if it is on screen
+        new MutationObserver(() => vids.forEach(v => {
+            if (!shown(v)) { v.pause(); delete v.dataset.live; return; }
+            v.preload = 'auto';
+            if (onScreen(v)) { v.dataset.live = '1'; start(v); }
+        })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+    </script>
 </body>
 </html>
